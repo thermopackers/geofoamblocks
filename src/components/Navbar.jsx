@@ -88,26 +88,30 @@ const Navbar = () => {
             {/* BRAND */}
             <Link
               to="/"
-              className="group flex items-center gap-3 shrink-0"
-              aria-label="GeoFoam Blocks Home"
+              className="group flex items-center gap-2 sm:gap-3 shrink-0"
+              aria-label="EPS GeoFoam Blocks Home"
             >
               <motion.div
-                whileHover={{ rotate: -5, scale: 1.07 }}
+                whileHover={{ scale: 1.07 }}
                 whileTap={{ scale: 0.95 }}
-                className="relative w-10 h-10 rounded-xl bg-gradient-to-br from-geofoam-highlight to-orange-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-orange-500/20 overflow-hidden"
+                className="w-10 h-10 sm:w-12 sm:h-12 shrink-0"
               >
-                <span className="relative z-10">G</span>
-                <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+                <img
+                  src="/favicon.svg"
+                  alt="EPS GeoFoam Blocks Logo"
+                  className="w-full h-full object-contain"
+                />
               </motion.div>
 
               <div className="flex flex-col leading-none">
-                <span className="text-xl sm:text-[22px] font-extrabold text-geofoam-dark tracking-tight font-display">
-                  GeoFoam
-                  <span className="text-geofoam-highlight"> Blocks</span>
+                <span className="text-[13px] sm:text-lg md:text-xl font-extrabold text-geofoam-dark tracking-tight font-display whitespace-nowrap">
+                  EPS/
+                  <span className="text-green-600">GeoFoam</span>
+                  <span className="ml-1">Blocks</span>
                 </span>
 
-                <span className="text-[9px] font-bold uppercase tracking-[0.22em] text-gray-400 mt-1.5">
-                  Lightweight Engineering
+                <span className="text-[7px] sm:text-[9px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-gray-400 mt-1.5 whitespace-nowrap">
+                  Lightweight. Stronger. Smarter.
                 </span>
               </div>
             </Link>
@@ -121,9 +125,10 @@ const Navbar = () => {
                   <Link
                     key={link.to}
                     to={link.to}
+                    aria-current={active ? 'page' : undefined}
                     className={`relative px-4 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-300 ${
                       active
-                        ? 'text-geofoam-highlight bg-orange-50/70'
+                        ? 'text-green-600 bg-green-50/80'
                         : 'text-gray-600 hover:text-geofoam-dark hover:bg-gray-50'
                     }`}
                   >
@@ -132,7 +137,7 @@ const Navbar = () => {
                     {active && (
                       <motion.span
                         layoutId="nav-underline"
-                        className="absolute bottom-0 left-4 right-4 h-[2px] rounded-full bg-geofoam-highlight"
+                        className="absolute bottom-0 left-4 right-4 h-[2px] rounded-full bg-green-600"
                         transition={{
                           type: 'spring',
                           stiffness: 400,
@@ -149,7 +154,7 @@ const Navbar = () => {
             <div className="hidden lg:flex items-center">
               <Link
                 to="/calculator"
-                className="group relative inline-flex items-center gap-2 overflow-hidden bg-geofoam-highlight hover:bg-red-600 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/30 transition-all duration-300"
+                className="group relative inline-flex items-center gap-2 overflow-hidden bg-green-600 hover:bg-green-700 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-green-500/20 hover:shadow-green-500/30 transition-all duration-300"
               >
                 <Calculator size={16} />
 
@@ -165,7 +170,7 @@ const Navbar = () => {
             {/* MOBILE / TABLET MENU BUTTON */}
             <button
               type="button"
-              className="lg:hidden relative w-11 h-11 flex items-center justify-center rounded-xl bg-gray-50 hover:bg-orange-50 border border-gray-100 hover:border-orange-100 transition-all duration-300"
+              className="lg:hidden relative w-11 h-11 flex items-center justify-center rounded-xl bg-gray-50 hover:bg-green-50 border border-gray-100 hover:border-green-200 transition-all duration-300"
               onClick={() => setOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={open}
@@ -215,13 +220,18 @@ const Navbar = () => {
                   className="flex items-center gap-3"
                   onClick={() => setOpen(false)}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-geofoam-highlight to-orange-500 flex items-center justify-center text-white font-extrabold shadow-md">
-                    G
+                  <div className="w-11 h-11 shrink-0">
+                    <img
+                      src="/favicon.svg"
+                      alt="EPS GeoFoam Blocks Logo"
+                      className="w-full h-full object-contain"
+                    />
                   </div>
 
                   <div>
                     <p className="text-lg font-extrabold text-geofoam-dark leading-none">
-                      Geo<span className="text-geofoam-highlight">Foam</span>
+                      EPS/
+                      <span className="text-green-600">GeoFoam</span>
                     </p>
 
                     <p className="text-[9px] text-gray-400 font-bold tracking-[0.18em] uppercase mt-1.5">
@@ -233,7 +243,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 hover:bg-red-50 text-gray-500 hover:text-red-500 transition-all duration-300"
+                  className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-50 hover:bg-green-50 text-gray-500 hover:text-green-600 transition-all duration-300"
                   aria-label="Close navigation menu"
                 >
                   <X size={21} />
@@ -242,9 +252,9 @@ const Navbar = () => {
 
               {/* DRAWER INTRO */}
               <div className="px-5 pt-7 pb-3">
-                <div className="flex items-center gap-2 text-geofoam-highlight text-[10px] font-extrabold uppercase tracking-[0.2em]">
+                <div className="flex items-center gap-2 text-green-600 text-[10px] font-extrabold uppercase tracking-[0.2em]">
                   <Sparkles size={13} />
-                  Explore GeoFoam
+                  Explore EPS/GeoFoam
                 </div>
 
                 <h2 className="text-2xl font-extrabold text-geofoam-dark mt-2">
@@ -278,7 +288,7 @@ const Navbar = () => {
                           aria-current={active ? 'page' : undefined}
                           className={`group flex items-center justify-between px-4 py-4 rounded-2xl font-semibold transition-all duration-300 ${
                             active
-                              ? 'bg-orange-50 text-geofoam-highlight border border-orange-100 shadow-sm'
+                              ? 'bg-green-50 text-green-700 border border-green-100 shadow-sm'
                               : 'text-gray-600 hover:bg-gray-50 border border-transparent'
                           }`}
                         >
@@ -286,8 +296,8 @@ const Navbar = () => {
                             <span
                               className={`w-1.5 h-7 rounded-full transition-all ${
                                 active
-                                  ? 'bg-geofoam-highlight'
-                                  : 'bg-gray-200 group-hover:bg-orange-300'
+                                  ? 'bg-green-600'
+                                  : 'bg-gray-200 group-hover:bg-green-400'
                               }`}
                             />
 
@@ -298,8 +308,8 @@ const Navbar = () => {
                             size={17}
                             className={`transition-all duration-300 ${
                               active
-                                ? 'text-geofoam-highlight'
-                                : 'text-gray-300 group-hover:text-geofoam-highlight group-hover:translate-x-1'
+                                ? 'text-green-600'
+                                : 'text-gray-300 group-hover:text-green-600 group-hover:translate-x-1'
                             }`}
                           />
                         </Link>
@@ -315,12 +325,12 @@ const Navbar = () => {
                   transition={{ delay: 0.4 }}
                   className="mt-8 p-5 rounded-2xl bg-gradient-to-br from-geofoam-primary to-geofoam-dark text-white relative overflow-hidden"
                 >
-                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-geofoam-highlight/20 blur-3xl" />
+                  <div className="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-green-500/20 blur-3xl" />
 
                   <div className="relative z-10">
                     <div className="flex items-center gap-2 mb-4">
                       <div className="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">
-                        <Phone size={16} className="text-geofoam-highlight" />
+                        <Phone size={16} className="text-green-400" />
                       </div>
 
                       <p className="text-xs font-bold uppercase tracking-wider text-white/70">
@@ -330,7 +340,7 @@ const Navbar = () => {
 
                     <a
                       href="tel:+919878165432"
-                      className="flex items-center gap-2 text-lg font-extrabold hover:text-geofoam-highlight transition-colors"
+                      className="flex items-center gap-2 text-lg font-extrabold hover:text-green-400 transition-colors"
                     >
                       +91 9878165432
                     </a>
@@ -348,7 +358,7 @@ const Navbar = () => {
                 <Link
                   to="/calculator"
                   onClick={() => setOpen(false)}
-                  className="group w-full flex items-center justify-center gap-2 bg-geofoam-highlight hover:bg-red-600 text-white font-bold text-sm px-5 py-4 rounded-xl shadow-lg shadow-orange-500/20 transition-all duration-300"
+                  className="group w-full flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold text-sm px-5 py-4 rounded-xl shadow-lg shadow-green-500/20 transition-all duration-300"
                 >
                   <Calculator size={17} />
                   Calculate Your Cost
@@ -360,7 +370,7 @@ const Navbar = () => {
                 </Link>
 
                 <p className="text-center text-[10px] text-gray-400 mt-3">
-                  Lightweight Engineering. Smarter Construction.
+                  Lightweight. Stronger. Smarter.
                 </p>
               </div>
             </motion.aside>

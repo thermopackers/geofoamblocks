@@ -18,36 +18,14 @@ import {
   Sparkles,
 } from 'lucide-react';
 
-const DENSITY_OPTIONS = {
-  foot: {
-    label: 'Foot Movement',
-    multiplier: 1.0,
-    description: 'Pedestrian areas, landscaping',
-    icon: Footprints,
-    epsDensity: 'EPS 15–20',
-  },
-  heavy: {
-    label: 'Heavy Load',
-    multiplier: 1.3,
-    description: 'Concentrated structural loads',
-    icon: Weight,
-    epsDensity: 'EPS 25–29',
-  },
-  truck: {
-    label: 'Truck Movement',
-    multiplier: 1.6,
-    description: 'Roads, parking, vehicle traffic',
-    icon: Truck,
-    epsDensity: 'EPS 30+',
-  },
-};
+const RATE_PER_KG = 250;
+const VOLUME_ALLOWANCE = 1.05;
 
-const BASE_PRICE_PER_M3 = 3500;
 const SAND_DENSITY_KG_M3 = 2000;
 const GEOFOAM_DENSITY_KG_M3 = 30;
 
-const RANGE_LOW_FACTOR = 0.85;
-const RANGE_HIGH_FACTOR = 1.25;
+const RANGE_LOW_FACTOR = 0.90;
+const RANGE_HIGH_FACTOR = 1.20;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
@@ -58,7 +36,7 @@ const Calculator = () => {
   const [area, setArea] = useState('');
   const [areaUnit, setAreaUnit] = useState('sqft');
   const [height, setHeight] = useState('');
-  const [heightUnit, setHeightUnit] = useState('ft');
+  const [heightUnit, setHeightUnit] = useState('in');
   const [application, setApplication] = useState('foot');
   const [result, setResult] = useState(null);
 
@@ -66,40 +44,99 @@ const Calculator = () => {
     const areaNum = parseFloat(area);
     const heightNum = parseFloat(height);
 
-    if (!Number.isFinite(areaNum) || !Number.isFinite(heightNum) || areaNum <= 0 || heightNum <= 0) {
+    if (
+      !Number.isFinite(areaNum) ||
+      !Number.isFinite(heightNum) ||
+      areaNum <= 0 ||
+      heightNum <= 0
+    ) {
       return null;
     }
 
-    const areaM2 = areaUnit === 'sqft' ? areaNum * 0.092903 : areaNum;
-    const heightM = heightUnit === 'ft' ? heightNum * 0.3048 : heightNum;
+    const areaM2 =
+      areaUnit === 'sqft' ? areaNum * 0.092903 : areaNum;
+
+    const heightM =
+      heightUnit === 'ft'
+        ? heightNum * 0.3048
+        : heightUnit === 'in'
+          ? heightNum * 0.0254
+          : heightNum;
 
     return areaM2 * heightM;
   };
 
   const liveVolume = getVolume();
 
+  const DENSITY_OPTIONS = {
+    foot: {
+      label: 'Foot Movement / Sunken Filling',
+      multiplier: 1.0,
+      massFactor: 20,
+      description: 'Pedestrian areas, landscaping',
+      icon: Footprints,
+      epsDensity: 'EPS 15–20',
+      image: '/assets/landscaping.png',
+    },
+
+    heavy: {
+      label: 'Heavy Load',
+      multiplier: 1.3,
+      massFactor: 29,
+      description: 'Concentrated structural loads',
+      icon: Weight,
+      epsDensity: 'EPS 25–29',
+      image: '/assets/foundation-fill.png',
+    },
+
+    truck: {
+      label: 'Truck Movement',
+      multiplier: 1.6,
+      massFactor: 35,
+      description: 'Roads, parking, vehicle traffic',
+      icon: Truck,
+      epsDensity: 'EPS 30+',
+      image: '/assets/road-embankment.png',
+    },
+  };
+
   const calculate = () => {
     const volumeM3 = getVolume();
     if (!volumeM3) return;
 
-    const multiplier = DENSITY_OPTIONS[application].multiplier;
-    const materialCost = volumeM3 * BASE_PRICE_PER_M3 * multiplier;
+    const densityFactor = DENSITY_OPTIONS[application].massFactor;
+
+    const adjustedVolume = volumeM3 * VOLUME_ALLOWANCE;
+    const mass = densityFactor * adjustedVolume;
+    const materialCost = mass * RATE_PER_KG;
+
     const sandWeight = volumeM3 * SAND_DENSITY_KG_M3;
     const geofoamWeight = volumeM3 * GEOFOAM_DENSITY_KG_M3;
 
     setResult({
       volume: volumeM3.toFixed(2),
-      costLow: Math.round(materialCost * RANGE_LOW_FACTOR).toLocaleString('en-IN', {
+
+      costLow: Math.round(
+        materialCost * RANGE_LOW_FACTOR
+      ).toLocaleString('en-IN', {
         maximumFractionDigits: 0,
       }),
-      costHigh: Math.round(materialCost * RANGE_HIGH_FACTOR).toLocaleString('en-IN', {
+
+      costHigh: Math.round(
+        materialCost * RANGE_HIGH_FACTOR
+      ).toLocaleString('en-IN', {
         maximumFractionDigits: 0,
       }),
+
       densityLabel: DENSITY_OPTIONS[application].label,
       epsDensity: DENSITY_OPTIONS[application].epsDensity,
+
       sandWeight: (sandWeight / 1000).toFixed(1),
       geofoamWeight: (geofoamWeight / 1000).toFixed(1),
-      savings: Math.round(((sandWeight - geofoamWeight) / sandWeight) * 100),
+
+      savings: Math.round(
+        ((sandWeight - geofoamWeight) / sandWeight) * 100
+      ),
     });
   };
 
@@ -107,16 +144,16 @@ const Calculator = () => {
     setArea('');
     setHeight('');
     setAreaUnit('sqft');
-    setHeightUnit('ft');
+    setHeightUnit('in');
     setApplication('foot');
     setResult(null);
   };
 
   const inputClass =
-    'w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-geofoam-dark font-semibold placeholder:text-gray-400 placeholder:font-normal outline-none transition-all duration-300 focus:bg-white focus:border-geofoam-highlight focus:ring-4 focus:ring-geofoam-highlight/10';
+    'w-full min-w-0 bg-gray-50 border border-gray-200 rounded-xl px-4 py-3.5 text-geofoam-dark font-semibold placeholder:text-gray-400 placeholder:font-normal outline-none transition-all duration-300 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10';
 
   const selectClass =
-    'bg-gray-50 border border-gray-200 rounded-xl px-3 py-3.5 text-sm font-semibold text-geofoam-dark outline-none cursor-pointer transition-all duration-300 focus:border-geofoam-highlight focus:ring-4 focus:ring-geofoam-highlight/10';
+    'bg-gray-50 border border-gray-200 rounded-xl px-3 py-3.5 text-sm font-semibold text-geofoam-dark outline-none cursor-pointer transition-all duration-300 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10';
 
   return (
     <div className="min-h-screen bg-[#f5f7fa] pb-20 overflow-hidden">
@@ -134,9 +171,10 @@ const Calculator = () => {
           />
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-br from-geofoam-dark/90 via-geofoam-primary/80 to-geofoam-accent/75" />
+        <div className="absolute inset-0 bg-gradient-to-br from-geofoam-dark/90 via-geofoam-primary/80 to-emerald-950/75" />
 
-        <div className="absolute inset-0 opacity-[0.08] pointer-events-none"
+        <div
+          className="absolute inset-0 opacity-[0.08] pointer-events-none"
           style={{
             backgroundImage:
               'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
@@ -144,8 +182,8 @@ const Calculator = () => {
           }}
         />
 
-        <div className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-geofoam-highlight/20 blur-[100px]" />
-        <div className="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-orange-400/20 blur-[100px]" />
+        <div className="absolute -top-24 -right-20 w-80 h-80 rounded-full bg-emerald-400/20 blur-[100px]" />
+        <div className="absolute -bottom-28 -left-20 w-80 h-80 rounded-full bg-lime-400/20 blur-[100px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -159,20 +197,20 @@ const Calculator = () => {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-xl text-xs font-bold tracking-[0.18em] uppercase mb-6"
           >
-            <Sparkles size={14} className="text-geofoam-highlight" />
+            <Sparkles size={14} className="text-emerald-300" />
             Smart Project Estimator
           </motion.div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] mb-6">
-            Geofoam Cost
-            <span className="block mt-2 bg-gradient-to-r from-geofoam-highlight via-orange-300 to-yellow-200 bg-clip-text text-transparent">
+            EPS/Geofoam Cost
+            <span className="block mt-2 bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent">
               Estimator
             </span>
           </h1>
 
           <p className="text-white/75 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
             Plan your next project with confidence. Calculate estimated
-            Geofoam requirements, material costs, and weight savings in seconds.
+            EPS/Geofoam requirements, material costs, and weight savings in seconds.
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 mt-8">
@@ -185,7 +223,7 @@ const Calculator = () => {
                 key={item.text}
                 className="flex items-center gap-2 text-xs sm:text-sm text-white/80 bg-white/10 border border-white/10 backdrop-blur-md rounded-full px-3 py-2"
               >
-                <item.icon size={15} className="text-geofoam-highlight" />
+                <item.icon size={15} className="text-emerald-300" />
                 {item.text}
               </div>
             ))}
@@ -207,20 +245,22 @@ const Calculator = () => {
             <div className="p-6 sm:p-8 border-b border-gray-100">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="flex items-center gap-2 text-geofoam-highlight text-xs font-bold tracking-[0.16em] uppercase mb-2">
+                  <div className="flex items-center gap-2 text-emerald-600 text-xs font-bold tracking-[0.16em] uppercase mb-2">
                     <CalcIcon size={15} />
                     Project Calculator
                   </div>
+
                   <h2 className="text-2xl font-extrabold text-geofoam-dark">
                     Project Details
                   </h2>
+
                   <p className="text-gray-500 text-sm mt-1">
                     Enter your measurements to get started.
                   </p>
                 </div>
 
-                <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-orange-50 items-center justify-center">
-                  <Ruler size={23} className="text-geofoam-highlight" />
+                <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-emerald-50 items-center justify-center">
+                  <Ruler size={23} className="text-emerald-600" />
                 </div>
               </div>
             </div>
@@ -230,14 +270,17 @@ const Calculator = () => {
               {/* AREA */}
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="w-8 h-8 shrink-0 rounded-xl bg-geofoam-highlight text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-geofoam-highlight/20">
+                  <span className="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-emerald-500/20">
                     01
                   </span>
+
                   <div>
                     <label htmlFor="project-area" className="block font-bold text-geofoam-dark">
                       Enter Your Area
                     </label>
-                    <p className="text-xs text-gray-400">Total surface area of your project</p>
+                    <p className="text-xs text-gray-400">
+                      Total surface area of your project
+                    </p>
                   </div>
                 </div>
 
@@ -268,14 +311,17 @@ const Calculator = () => {
               {/* HEIGHT */}
               <div>
                 <div className="flex items-center gap-3 mb-3">
-                  <span className="w-8 h-8 shrink-0 rounded-xl bg-geofoam-highlight text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-geofoam-highlight/20">
+                  <span className="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-emerald-500/20">
                     02
                   </span>
+
                   <div>
                     <label htmlFor="project-height" className="block font-bold text-geofoam-dark">
                       Height to Raise
                     </label>
-                    <p className="text-xs text-gray-400">Required filling or elevation height</p>
+                    <p className="text-xs text-gray-400">
+                      Required filling or elevation height
+                    </p>
                   </div>
                 </div>
 
@@ -297,6 +343,7 @@ const Calculator = () => {
                     onChange={(e) => setHeightUnit(e.target.value)}
                     className={selectClass}
                   >
+                    <option value="in">Inches</option>
                     <option value="ft">Feet</option>
                     <option value="m">Metres</option>
                   </select>
@@ -313,21 +360,23 @@ const Calculator = () => {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                   >
-                    <div className="flex items-center justify-between gap-3 rounded-2xl p-4 bg-blue-50 border border-blue-100">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl p-4 bg-emerald-50 border border-emerald-100">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center">
-                          <Box size={20} className="text-blue-600" />
+                        <div className="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center">
+                          <Box size={20} className="text-emerald-600" />
                         </div>
+
                         <div>
-                          <p className="text-xs text-blue-600 font-semibold uppercase tracking-wider">
+                          <p className="text-xs text-emerald-600 font-semibold uppercase tracking-wider">
                             Live Volume Preview
                           </p>
-                          <p className="text-xs text-blue-800 mt-0.5">
+                          <p className="text-xs text-emerald-800 mt-0.5">
                             Based on your measurements
                           </p>
                         </div>
                       </div>
-                      <p className="text-xl font-extrabold text-blue-800 whitespace-nowrap">
+
+                      <p className="text-xl font-extrabold text-emerald-800 whitespace-nowrap">
                         {liveVolume.toFixed(2)}
                         <span className="text-xs font-semibold ml-1">m³</span>
                       </p>
@@ -339,9 +388,10 @@ const Calculator = () => {
               {/* APPLICATION */}
               <div>
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="w-8 h-8 shrink-0 rounded-xl bg-geofoam-highlight text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-geofoam-highlight/20">
+                  <span className="w-8 h-8 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 text-white text-sm font-bold flex items-center justify-center shadow-lg shadow-emerald-500/20">
                     03
                   </span>
+
                   <div>
                     <p className="font-bold text-geofoam-dark">
                       Select Application
@@ -364,32 +414,68 @@ const Calculator = () => {
                         onClick={() => setApplication(key)}
                         whileHover={{ y: -3 }}
                         whileTap={{ scale: 0.97 }}
-                        className={`relative text-left p-4 rounded-2xl border-2 transition-all duration-300 overflow-hidden ${
+                        className={`relative text-left rounded-2xl border-2 transition-all duration-300 overflow-hidden ${
                           active
-                            ? 'border-geofoam-highlight bg-orange-50/70 shadow-lg shadow-orange-100'
+                            ? 'border-emerald-500 bg-emerald-50/70 shadow-lg shadow-emerald-100'
                             : 'border-gray-100 bg-gray-50/70 hover:border-gray-300 hover:bg-white'
                         }`}
                       >
                         {active && (
                           <motion.div
                             layoutId="activeDensity"
-                            className="absolute inset-0 border-2 border-geofoam-highlight rounded-2xl pointer-events-none"
-                            transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                            className="absolute inset-0 border-2 border-emerald-500 rounded-2xl pointer-events-none z-20"
+                            transition={{
+                              type: 'spring',
+                              stiffness: 350,
+                              damping: 30,
+                            }}
                           />
                         )}
 
-                        <div className="relative z-10">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors ${
-                            active
-                              ? 'bg-geofoam-highlight text-white'
-                              : 'bg-white text-gray-400 border border-gray-100'
-                          }`}>
+                        {/* APPLICATION IMAGE */}
+                        <div className="relative h-32 sm:h-28 overflow-hidden">
+                          <img
+                            src={opt.image}
+                            alt={opt.label}
+                            loading="lazy"
+                            className={`w-full h-full object-cover transition-transform duration-500 ${
+                              active ? 'scale-105' : 'scale-100'
+                            }`}
+                          />
+
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+
+                          {active && (
+                            <div className="absolute top-2 right-2 bg-white rounded-full p-1 shadow-md">
+                              <CheckCircle2
+                                size={17}
+                                className="text-emerald-600"
+                              />
+                            </div>
+                          )}
+
+                          <p className="absolute bottom-2 left-3 text-white text-xs font-bold drop-shadow-md">
+                            {opt.label}
+                          </p>
+                        </div>
+
+                        {/* APPLICATION DETAILS */}
+                        <div className="relative z-10 p-4">
+                          <div
+                            className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors ${
+                              active
+                                ? 'bg-gradient-to-br from-emerald-500 via-green-500 to-lime-500 text-white'
+                                : 'bg-white text-gray-400 border border-gray-100'
+                            }`}
+                          >
                             <Icon size={21} />
                           </div>
 
-                          <p className={`font-bold text-sm ${
-                            active ? 'text-geofoam-dark' : 'text-gray-700'
-                          }`}>
+                          <p
+                            className={`font-bold text-sm ${
+                              active ? 'text-geofoam-dark' : 'text-gray-700'
+                            }`}
+                          >
                             {opt.label}
                           </p>
 
@@ -398,13 +484,21 @@ const Calculator = () => {
                           </p>
 
                           <div className="flex items-center justify-between mt-3 gap-1">
-                            <span className={`text-[10px] font-extrabold ${
-                              active ? 'text-geofoam-highlight' : 'text-gray-500'
-                            }`}>
+                            <span
+                              className={`text-[10px] font-extrabold ${
+                                active
+                                  ? 'text-emerald-600'
+                                  : 'text-gray-500'
+                              }`}
+                            >
                               {opt.epsDensity}
                             </span>
+
                             {active && (
-                              <CheckCircle2 size={15} className="text-geofoam-highlight" />
+                              <CheckCircle2
+                                size={15}
+                                className="text-emerald-600"
+                              />
                             )}
                           </div>
                         </div>
@@ -422,7 +516,7 @@ const Calculator = () => {
                   disabled={!liveVolume}
                   whileHover={liveVolume ? { scale: 1.015 } : {}}
                   whileTap={liveVolume ? { scale: 0.98 } : {}}
-                  className="flex-1 min-h-[54px] rounded-xl bg-geofoam-highlight text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-geofoam-highlight/20 hover:shadow-xl hover:brightness-105 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
+                  className="flex-1 min-h-[54px] rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 hover:shadow-xl hover:brightness-105 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
                 >
                   <CalcIcon size={19} />
                   Calculate Budget
@@ -435,7 +529,7 @@ const Calculator = () => {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     onClick={reset}
-                    className="w-14 shrink-0 rounded-xl border border-gray-200 bg-white text-gray-500 hover:text-geofoam-highlight hover:bg-orange-50 hover:border-orange-200 transition-all duration-300 flex items-center justify-center"
+                    className="w-14 shrink-0 rounded-xl border border-gray-200 bg-white text-gray-500 hover:text-emerald-600 hover:bg-emerald-50 hover:border-emerald-200 transition-all duration-300 flex items-center justify-center"
                     aria-label="Reset calculator"
                     title="Reset calculator"
                   >
@@ -455,7 +549,6 @@ const Calculator = () => {
 
           {/* RESULTS PANEL */}
           <div className="space-y-5 lg:sticky lg:top-6">
-
             <AnimatePresence mode="wait">
               {!result ? (
                 <motion.div
@@ -465,12 +558,12 @@ const Calculator = () => {
                   exit={{ opacity: 0, y: -12 }}
                   className="bg-geofoam-dark rounded-3xl p-7 sm:p-9 text-white relative overflow-hidden min-h-[340px] flex flex-col justify-between shadow-[0_20px_60px_rgba(15,23,42,0.15)]"
                 >
-                  <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-geofoam-highlight/15 blur-[75px]" />
-                  <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-blue-400/10 blur-[75px]" />
+                  <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-emerald-400/15 blur-[75px]" />
+                  <div className="absolute -bottom-20 -left-20 w-64 h-64 rounded-full bg-lime-400/10 blur-[75px]" />
 
                   <div className="relative z-10">
                     <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center mb-6">
-                      <CalcIcon size={26} className="text-geofoam-highlight" />
+                      <CalcIcon size={26} className="text-emerald-300" />
                     </div>
 
                     <p className="text-xs font-bold tracking-[0.18em] uppercase text-white/45 mb-3">
@@ -479,25 +572,26 @@ const Calculator = () => {
 
                     <h3 className="text-2xl sm:text-3xl font-extrabold leading-tight">
                       Your results
-                      <span className="block text-geofoam-highlight">
+                      <span className="block bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent">
                         will appear here.
                       </span>
                     </h3>
 
                     <p className="text-white/55 text-sm leading-relaxed mt-4 max-w-sm">
                       Add your project dimensions and choose an application
-                      to see your estimated Geofoam material budget.
+                      to see your estimated EPS/Geofoam material budget.
                     </p>
                   </div>
 
                   <div className="relative z-10 mt-10 grid grid-cols-2 gap-3">
                     <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
-                      <Box size={19} className="text-geofoam-highlight mb-3" />
+                      <Box size={19} className="text-emerald-300 mb-3" />
                       <p className="text-xs text-white/45">Volume</p>
                       <p className="font-bold text-sm mt-1">Calculated live</p>
                     </div>
+
                     <div className="rounded-2xl bg-white/5 border border-white/10 p-4">
-                      <TrendingDown size={19} className="text-geofoam-highlight mb-3" />
+                      <TrendingDown size={19} className="text-emerald-300 mb-3" />
                       <p className="text-xs text-white/45">Weight savings</p>
                       <p className="font-bold text-sm mt-1">Compared to sand</p>
                     </div>
@@ -514,8 +608,8 @@ const Calculator = () => {
                 >
                   {/* PRICE */}
                   <div className="bg-geofoam-dark text-white rounded-3xl p-7 sm:p-8 relative overflow-hidden shadow-[0_20px_60px_rgba(15,23,42,0.15)]">
-                    <div className="absolute -top-16 -right-12 w-56 h-56 bg-geofoam-highlight/20 rounded-full blur-[65px]" />
-                    <div className="absolute bottom-0 left-0 w-48 h-32 bg-blue-400/10 rounded-full blur-[60px]" />
+                    <div className="absolute -top-16 -right-12 w-56 h-56 bg-emerald-400/20 rounded-full blur-[65px]" />
+                    <div className="absolute bottom-0 left-0 w-48 h-32 bg-lime-400/10 rounded-full blur-[60px]" />
 
                     <div className="relative z-10">
                       <div className="flex items-center justify-between gap-3 mb-7">
@@ -524,18 +618,19 @@ const Calculator = () => {
                             Indicative Budget Range
                           </p>
                           <p className="text-xs text-white/50 mt-1">
-                            Estimated Geofoam material cost
+                            Estimated EPS/Geofoam material cost
                           </p>
                         </div>
+
                         <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
-                          <TrendingDown className="text-geofoam-highlight" size={22} />
+                          <TrendingDown className="text-emerald-300" size={22} />
                         </div>
                       </div>
 
                       <motion.p
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="text-3xl sm:text-4xl font-extrabold tracking-tight text-geofoam-highlight break-words"
+                        className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent break-words"
                       >
                         ₹{result.costLow}
                         <span className="text-white/40 mx-2 font-normal">–</span>
@@ -551,6 +646,7 @@ const Calculator = () => {
                             {result.volume} <span className="text-sm text-white/55">m³</span>
                           </p>
                         </div>
+
                         <div>
                           <p className="text-[11px] uppercase tracking-wider text-white/40">
                             Suggested Grade
@@ -560,7 +656,7 @@ const Calculator = () => {
                       </div>
 
                       <div className="mt-5 inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-3 py-2 text-xs text-white/80">
-                        <CheckCircle2 size={14} className="text-green-400" />
+                        <CheckCircle2 size={14} className="text-lime-400" />
                         {result.densityLabel}
                       </div>
                     </div>
@@ -572,12 +668,13 @@ const Calculator = () => {
                       <div className="w-9 h-9 shrink-0 rounded-xl bg-amber-100 flex items-center justify-center">
                         <AlertCircle size={18} className="text-amber-600" />
                       </div>
+
                       <div>
                         <p className="font-bold text-amber-900 text-sm mb-1">
                           What this estimate covers
                         </p>
                         <p className="text-xs text-amber-800/80 leading-relaxed">
-                          Geofoam material cost only, based on volume and density
+                          EPS/Geofoam material cost only, based on volume and density
                           grade. Transport, installation, wastage, and GST are
                           <strong> not included</strong> — final quote is typically
                           20–35% higher.
@@ -597,48 +694,70 @@ const Calculator = () => {
                           Same project volume, different materials
                         </p>
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
-                        <TrendingDown size={20} className="text-green-600" />
+
+                      <div className="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
+                        <TrendingDown size={20} className="text-emerald-600" />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
+                      {/* SAND FILL */}
                       <div className="rounded-2xl bg-red-50 border border-red-100 p-4">
                         <p className="text-[10px] font-extrabold tracking-wider uppercase text-red-500">
                           Sand Fill
                         </p>
+
                         <p className="text-2xl font-extrabold text-gray-800 mt-2">
                           {result.sandWeight}
                           <span className="text-xs font-bold ml-1">T</span>
                         </p>
-                        <p className="text-[11px] text-gray-400 mt-1">Approx. weight</p>
+
+                        <p className="text-sm font-bold text-gray-600 mt-1">
+                          {(Number(result.sandWeight) * 1000).toLocaleString('en-IN')} kg
+                        </p>
+
+                        <p className="text-[11px] text-gray-400 mt-2">
+                          Approx. weight
+                        </p>
                       </div>
 
-                      <div className="rounded-2xl bg-green-50 border border-green-100 p-4">
-                        <p className="text-[10px] font-extrabold tracking-wider uppercase text-green-600">
-                          Geofoam
+                      {/* EPS / GEOFOAM */}
+                      <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+                        <p className="text-[10px] font-extrabold tracking-wider uppercase text-emerald-600">
+                          EPS/Geofoam
                         </p>
+
                         <p className="text-2xl font-extrabold text-gray-800 mt-2">
                           {result.geofoamWeight}
                           <span className="text-xs font-bold ml-1">T</span>
                         </p>
-                        <p className="text-[11px] text-gray-400 mt-1">Approx. weight</p>
+
+                        <p className="text-sm font-bold text-gray-600 mt-1">
+                          {(Number(result.geofoamWeight) * 1000).toLocaleString('en-IN')} kg
+                        </p>
+
+                        <p className="text-[11px] text-gray-400 mt-2">
+                          Approx. weight
+                        </p>
                       </div>
                     </div>
 
-                    <div className="mt-5 rounded-2xl bg-green-50 p-4 text-center">
-                      <p className="text-3xl font-extrabold text-green-700">
+                    {/* WEIGHT REDUCTION */}
+                    <div className="mt-5 rounded-2xl bg-gradient-to-r from-emerald-50 via-green-50 to-lime-50 p-4 text-center">
+                      <p className="text-3xl font-extrabold bg-gradient-to-r from-emerald-600 via-green-600 to-lime-600 bg-clip-text text-transparent">
                         {result.savings}%
                       </p>
-                      <p className="text-xs font-bold text-green-700 mt-1">
+
+                      <p className="text-xs font-bold text-emerald-700 mt-1">
                         Approximate Weight Reduction
                       </p>
-                      <div className="h-2 bg-green-100 rounded-full mt-3 overflow-hidden">
+
+                      <div className="h-2 bg-emerald-100 rounded-full mt-3 overflow-hidden">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${result.savings}%` }}
                           transition={{ duration: 1, ease: 'easeOut' }}
-                          className="h-full bg-green-500 rounded-full"
+                          className="h-full bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500 rounded-full"
                         />
                       </div>
                     </div>
@@ -649,7 +768,7 @@ const Calculator = () => {
                     href="/contact"
                     whileHover={{ scale: 1.015 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group w-full min-h-[58px] rounded-2xl bg-geofoam-highlight text-white font-bold flex items-center justify-center gap-3 shadow-lg shadow-geofoam-highlight/20 hover:shadow-xl hover:brightness-105 transition-all duration-300"
+                    className="group w-full min-h-[58px] rounded-2xl bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500 text-white font-bold flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/20 hover:shadow-xl hover:brightness-105 transition-all duration-300"
                   >
                     Get Exact Project Quote
                     <ArrowRight size={19} className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -706,9 +825,10 @@ const Calculator = () => {
               transition={{ delay: index * 0.1, duration: 0.5 }}
               className="bg-white border border-gray-100 rounded-2xl p-5 flex items-start gap-4 hover:shadow-lg hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="w-11 h-11 shrink-0 rounded-xl bg-orange-50 flex items-center justify-center">
-                <item.icon size={21} className="text-geofoam-highlight" />
+              <div className="w-11 h-11 shrink-0 rounded-xl bg-emerald-50 flex items-center justify-center">
+                <item.icon size={21} className="text-emerald-600" />
               </div>
+
               <div>
                 <p className="font-bold text-geofoam-dark text-sm">{item.title}</p>
                 <p className="text-xs text-gray-500 mt-1 leading-relaxed">

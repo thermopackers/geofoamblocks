@@ -24,7 +24,7 @@ const applications = [
     category: 'Infrastructure',
     title: 'Road Embankments',
     description:
-      'Geofoam blocks replace heavy soil fill in road embankments, reducing settlement on soft ground and speeding up construction on highways and expressways.',
+      'EPS/Geofoam blocks replace heavy soil fill in road embankments, reducing settlement on soft ground and speeding up construction on highways and expressways.',
     example:
       'Used in Uttarakhand hill roads to stabilize slopes without cutting into fragile terrain.',
     image: '/assets/road-embankment.png',
@@ -46,7 +46,7 @@ const applications = [
     category: 'Infrastructure',
     title: 'Retaining Walls & Slopes',
     description:
-      'Lightweight Geofoam backfill dramatically reduces lateral earth pressure, allowing thinner, cheaper retaining walls.',
+      'Lightweight EPS/Geofoam backfill dramatically reduces lateral earth pressure, allowing thinner, cheaper retaining walls.',
     example:
       'Landslide-prone zones in Uttarakhand benefit from reduced driving forces.',
     image: '/assets/retaining-wall.png',
@@ -59,7 +59,7 @@ const applications = [
     description:
       'Create raised planters, terraces, and green roofs on rooftops or podiums without overloading the structure.',
     example:
-      'Rooftop gardens in urban Jalandhar use Geofoam to stay within load limits.',
+      'Rooftop gardens in urban Jalandhar use EPS/Geofoam to stay within load limits.',
     image: '/assets/landscaping.png',
     stats: 'Perfect for rooftop gardens',
   },
@@ -72,18 +72,29 @@ const applications = [
     example:
       'Basement backfill in commercial buildings reduces structural costs.',
     image: '/assets/foundation-fill.png',
-    stats: 'Cheaper than structural concrete fill',
+    stats: 'Lightweight alternative to heavy fill',
+  },
+  {
+    icon: Layers,
+    category: 'Buildings',
+    title: 'Sunken Area Filling',
+    description:
+      'EPS/Geofoam blocks are used to fill sunken floors, depressed areas, and lower-level spaces to achieve the required floor height without adding excessive dead load to the building structure.',
+    example:
+      'Ideal for filling sunken bathroom floors, indoor floor depressions, and other low-level areas before the final flooring layer.',
+    image: '/assets/sunken-filling.jpg',
+    stats: 'Lightweight alternative to traditional filling',
   },
   {
     icon: Plane,
     category: 'Special',
     title: 'Airport Runways',
     description:
-      'Geofoam stabilizes runway subgrades on soft or compressible soil, preventing differential settlement that causes pavement cracking and aircraft safety issues.',
+      'EPS/Geofoam stabilizes runway subgrades on soft or compressible soil, preventing differential settlement that causes pavement cracking and aircraft safety issues.',
     example:
       'Used in runway extensions where soft soil would otherwise require deep piling or excavation.',
     image: '/assets/airport-runway.png',
-    stats: 'Prevents runway settlement',
+    stats: 'Helps reduce runway settlement',
   },
 ];
 
@@ -114,20 +125,20 @@ const stagger = {
 
 const benefits = [
   {
-    title: '100× Lighter',
-    description: 'Than soil and sand fill',
+    title: 'Lightweight Solution',
+    description: 'Significantly lighter than conventional soil and sand fill.',
     icon: Zap,
     number: '01',
   },
   {
-    title: 'No Compaction',
-    description: 'Place and go — no curing time',
+    title: 'No Soil Compaction',
+    description: 'Preformed blocks simplify placement and speed up construction.',
     icon: CheckCircle,
     number: '02',
   },
   {
-    title: '50+ Year Life',
-    description: 'Engineered EPS durability',
+    title: 'Long-Term Durability',
+    description: 'Engineered EPS blocks designed for demanding applications.',
     icon: ShieldCheck,
     number: '03',
   },
@@ -142,14 +153,19 @@ const FloatingOrb = ({ className = '' }) => (
   />
 );
 
-const SectionHeading = ({ eyebrow, title, description, light = false }) => (
+const SectionHeading = ({
+  eyebrow,
+  title,
+  description,
+  light = false,
+}) => (
   <motion.div
     variants={fadeUp}
     className="text-center max-w-3xl mx-auto mb-14"
   >
     <span
       className={`inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] uppercase ${
-        light ? 'text-orange-300' : 'text-orange-600'
+        light ? 'text-emerald-300' : 'text-emerald-700'
       }`}
     >
       <span className="w-7 h-px bg-current" />
@@ -159,7 +175,7 @@ const SectionHeading = ({ eyebrow, title, description, light = false }) => (
 
     <h2
       className={`text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mt-5 mb-5 leading-tight ${
-        light ? 'text-white' : 'text-slate-900'
+        light ? 'text-white' : 'text-[#102b49]'
       }`}
     >
       {title}
@@ -184,9 +200,9 @@ const ApplicationCard = ({ app, index }) => {
       variants={fadeUp}
       whileHover={{ y: -9 }}
       transition={{ type: 'spring', stiffness: 250, damping: 22 }}
-      className="group relative bg-white rounded-[1.8rem] overflow-hidden border border-slate-200/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] hover:shadow-[0_25px_60px_rgba(15,23,42,0.12)] hover:border-orange-200 transition-all duration-500 flex flex-col"
+      className="group relative bg-white rounded-[1.8rem] overflow-hidden border border-slate-200/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] hover:shadow-[0_25px_60px_rgba(15,23,42,0.12)] hover:border-emerald-200 transition-all duration-500 flex flex-col"
     >
-      {/* Image */}
+      {/* IMAGE */}
       <div className="relative h-56 sm:h-60 overflow-hidden bg-gradient-to-br from-[#153b61] to-[#071426]">
         <div className="absolute inset-0 flex items-center justify-center">
           <Icon size={75} className="text-white/20" />
@@ -204,7 +220,7 @@ const ApplicationCard = ({ app, index }) => {
 
         <div className="absolute inset-0 z-[2] bg-gradient-to-t from-[#071426]/90 via-[#071426]/10 to-transparent pointer-events-none" />
 
-        {/* Top category */}
+        {/* CATEGORY */}
         <div className="absolute z-[3] top-4 left-4">
           <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 bg-white/15 backdrop-blur-xl border border-white/20 text-white text-[10px] font-bold tracking-wider uppercase">
             <Icon size={12} />
@@ -212,12 +228,12 @@ const ApplicationCard = ({ app, index }) => {
           </span>
         </div>
 
-        {/* Index */}
+        {/* INDEX */}
         <span className="absolute z-[3] top-4 right-4 text-white/70 text-xs font-bold tracking-widest">
-          0{index + 1}
+          {String(index + 1).padStart(2, '0')}
         </span>
 
-        {/* Image title */}
+        {/* IMAGE TITLE */}
         <div className="absolute z-[3] bottom-5 left-5 right-5">
           <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
             {app.title}
@@ -225,11 +241,11 @@ const ApplicationCard = ({ app, index }) => {
         </div>
       </div>
 
-      {/* Content */}
+      {/* CONTENT */}
       <div className="p-6 sm:p-7 flex flex-col flex-1">
-        {/* Stats */}
-        <div className="inline-flex self-start items-center gap-2 px-3 py-2 mb-5 rounded-xl bg-orange-50 border border-orange-100 text-orange-700 text-xs font-bold">
-          <Zap size={14} />
+        {/* STATS */}
+        <div className="inline-flex self-start items-center gap-2 px-3 py-2 mb-5 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-800 text-xs font-bold">
+          <Zap size={14} className="text-emerald-600" />
           {app.stats}
         </div>
 
@@ -237,13 +253,13 @@ const ApplicationCard = ({ app, index }) => {
           {app.description}
         </p>
 
-        {/* Real world example */}
-        <div className="relative rounded-2xl bg-slate-50 border border-slate-100 p-4 sm:p-5 overflow-hidden group-hover:border-orange-100 transition-colors">
-          <div className="absolute top-0 left-0 h-full w-1 bg-gradient-to-b from-orange-400 to-orange-600" />
+        {/* REAL-WORLD EXAMPLE */}
+        <div className="relative rounded-2xl bg-slate-50 border border-slate-100 p-4 sm:p-5 overflow-hidden group-hover:border-emerald-100 transition-colors">
+          <div className="absolute top-0 left-0 h-full w-1 bg-gradient-to-b from-emerald-400 to-emerald-700" />
 
           <div className="flex items-center gap-2 mb-2">
-            <CheckCircle size={14} className="text-orange-600" />
-            <span className="text-[10px] font-extrabold tracking-[0.13em] uppercase text-orange-600">
+            <CheckCircle size={14} className="text-emerald-700" />
+            <span className="text-[10px] font-extrabold tracking-[0.13em] uppercase text-emerald-700">
               Real-World Example
             </span>
           </div>
@@ -253,13 +269,13 @@ const ApplicationCard = ({ app, index }) => {
           </p>
         </div>
 
-        {/* Bottom accent */}
+        {/* BOTTOM ACCENT */}
         <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-100">
           <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400">
-            Geofoam Application
+            EPS/GeoFoam Application
           </span>
 
-          <span className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300">
+          <span className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
             <ChevronRight size={17} />
           </span>
         </div>
@@ -288,7 +304,7 @@ const Applications = () => {
       <section className="relative min-h-[470px] md:min-h-[570px] flex items-center justify-center overflow-hidden bg-[#071426] text-white px-4 sm:px-6">
         <img
           src="/assets/applications-hero.png"
-          alt="Geofoam engineering applications"
+          alt="EPS/GeoFoam engineering applications"
           fetchPriority="high"
           className="absolute inset-0 w-full h-full object-cover opacity-35"
           onError={(e) => {
@@ -298,7 +314,7 @@ const Applications = () => {
 
         <div className="absolute inset-0 bg-gradient-to-br from-[#071426]/95 via-[#102b49]/75 to-[#071426]/90" />
 
-        {/* Grid effect */}
+        {/* GRID EFFECT */}
         <div
           className="absolute inset-0 opacity-[0.07]"
           style={{
@@ -308,7 +324,7 @@ const Applications = () => {
           }}
         />
 
-        <FloatingOrb className="w-80 h-80 bg-orange-500/20 -top-32 -left-40" />
+        <FloatingOrb className="w-80 h-80 bg-emerald-500/20 -top-32 -left-40" />
         <FloatingOrb className="w-96 h-96 bg-blue-500/20 -bottom-40 -right-40" />
 
         <motion.div
@@ -323,7 +339,7 @@ const Applications = () => {
             transition={{ delay: 0.2, duration: 0.7 }}
             className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full bg-white/[0.07] border border-white/15 backdrop-blur-xl"
           >
-            <Sparkles size={14} className="text-orange-400" />
+            <Sparkles size={14} className="text-emerald-400" />
             <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-white/90">
               Engineered for Every Application
             </span>
@@ -331,15 +347,15 @@ const Applications = () => {
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-[-0.04em] leading-[1.1] mb-7">
             Where{' '}
-            <span className="bg-gradient-to-r from-orange-300 via-orange-400 to-amber-500 bg-clip-text text-transparent">
-              Geofoam
+            <span className="bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent">
+              EPS/GeoFoam
             </span>
             <br className="sm:hidden" /> Shines
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed mb-9">
-            From highways to rooftops, Geofoam replaces heavy, problematic
-            fill with a lightweight, durable, and termite-proof solution.
+            From highways to rooftops, EPS/GeoFoam replaces heavy, problematic
+            fill with a lightweight, durable solution for modern construction.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-300">
@@ -368,22 +384,23 @@ const Applications = () => {
       {/* ======================================
           APPLICATIONS FILTER + GRID
       ======================================= */}
-      <section className="relative py-24 md:py-28 px-4 sm:px-6 bg-[#f8fafc]">
+      <section className="relative py-24 md:py-28 px-4 sm:px-6 bg-[#f7faf9]">
         <div className="max-w-7xl mx-auto">
-
           <SectionHeading
             eyebrow="Explore Applications"
             title={
               <>
                 One Material.
                 <br className="sm:hidden" />{' '}
-                <span className="text-orange-500">Endless Possibilities.</span>
+                <span className="text-emerald-600">
+                  Endless Possibilities.
+                </span>
               </>
             }
-            description="Discover how lightweight Geofoam technology is transforming infrastructure, buildings, and specialized construction projects."
+            description="Discover how lightweight EPS/GeoFoam technology is transforming infrastructure, buildings, and specialized construction projects."
           />
 
-          {/* Filter panel */}
+          {/* FILTER PANEL */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-5 mb-10">
             <div className="flex items-center gap-2 text-slate-500">
               <SlidersHorizontal size={17} />
@@ -406,13 +423,13 @@ const Applications = () => {
                     className={`relative flex items-center gap-2 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-300 ${
                       isActive
                         ? 'text-white'
-                        : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+                        : 'text-slate-500 hover:text-[#102b49] hover:bg-slate-50'
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="application-filter"
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 shadow-lg shadow-orange-500/20"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-600 to-green-700 shadow-lg shadow-emerald-600/20"
                         transition={{
                           type: 'spring',
                           stiffness: 350,
@@ -429,11 +446,11 @@ const Applications = () => {
             </div>
           </div>
 
-          {/* Results count */}
+          {/* RESULTS COUNT */}
           <div className="flex items-center justify-between mb-6">
             <p className="text-xs text-slate-500">
               Showing{' '}
-              <span className="font-bold text-slate-900">
+              <span className="font-bold text-[#102b49]">
                 {filtered.length}
               </span>{' '}
               applications
@@ -444,7 +461,7 @@ const Applications = () => {
             </span>
           </div>
 
-          {/* Animated application cards */}
+          {/* APPLICATION CARDS */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeCategory}
@@ -472,14 +489,14 @@ const Applications = () => {
       <AnimatedSection className="relative py-24 px-4 sm:px-6 bg-white overflow-hidden">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
-            eyebrow="The Geofoam Advantage"
+            eyebrow="The EPS/GeoFoam Advantage"
             title={
               <>
                 Built Different.
-                <span className="text-orange-500"> Built Better.</span>
+                <span className="text-emerald-600"> Built Better.</span>
               </>
             }
-            description="The engineering advantages that make Geofoam a smarter alternative to traditional heavy fill materials."
+            description="The engineering advantages that make EPS/GeoFoam a smarter alternative to traditional heavy fill materials."
           />
 
           <motion.div
@@ -497,17 +514,17 @@ const Applications = () => {
                   key={item.title}
                   variants={fadeUp}
                   whileHover={{ y: -8 }}
-                  className="group relative p-8 rounded-[1.8rem] bg-[#f8fafc] border border-slate-200 hover:border-orange-200 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 overflow-hidden"
+                  className="group relative p-8 rounded-[1.8rem] bg-[#f7faf9] border border-slate-200 hover:border-emerald-200 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 overflow-hidden"
                 >
-                  <span className="absolute top-5 right-6 text-4xl font-black text-slate-100 group-hover:text-orange-100 transition-colors">
+                  <span className="absolute top-5 right-6 text-4xl font-black text-slate-100 group-hover:text-emerald-100 transition-colors">
                     {item.number}
                   </span>
 
-                  <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-orange-50 text-orange-600 group-hover:bg-orange-500 group-hover:text-white transition-all duration-300 mb-7">
+                  <div className="w-14 h-14 flex items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300 mb-7">
                     <Icon size={26} />
                   </div>
 
-                  <h3 className="text-2xl font-extrabold text-slate-900 mb-2">
+                  <h3 className="text-2xl font-extrabold text-[#102b49] mb-2">
                     {item.title}
                   </h3>
 
@@ -515,7 +532,7 @@ const Applications = () => {
                     {item.description}
                   </p>
 
-                  <div className="mt-7 h-1 w-12 rounded-full bg-orange-400 group-hover:w-20 transition-all duration-500" />
+                  <div className="mt-7 h-1 w-12 rounded-full bg-emerald-500 group-hover:w-20 transition-all duration-500" />
                 </motion.div>
               );
             })}
@@ -526,7 +543,7 @@ const Applications = () => {
       {/* ======================================
           CTA
       ======================================= */}
-      <AnimatedSection className="py-20 md:py-24 px-4 sm:px-6 bg-[#f8fafc]">
+      <AnimatedSection className="py-20 md:py-24 px-4 sm:px-6 bg-[#f7faf9]">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -535,6 +552,7 @@ const Applications = () => {
             transition={{ duration: 0.8, ease }}
             className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-[#153b61] via-[#0c2947] to-[#071426] px-6 py-16 sm:px-12 md:py-20 text-center text-white shadow-[0_25px_80px_rgba(7,20,38,0.2)]"
           >
+            {/* GRID */}
             <div
               className="absolute inset-0 opacity-[0.06]"
               style={{
@@ -544,11 +562,11 @@ const Applications = () => {
               }}
             />
 
-            <FloatingOrb className="w-72 h-72 bg-orange-500/20 -top-36 -right-20" />
+            <FloatingOrb className="w-72 h-72 bg-emerald-500/20 -top-36 -right-20" />
             <FloatingOrb className="w-72 h-72 bg-blue-500/10 -bottom-36 -left-20" />
 
             <div className="relative z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-orange-300/20 bg-orange-400/10 text-orange-300 text-xs font-bold tracking-widest uppercase">
+              <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full border border-emerald-300/20 bg-emerald-400/10 text-emerald-300 text-xs font-bold tracking-widest uppercase">
                 <Sparkles size={14} />
                 Let's Build Something Better
               </div>
@@ -558,13 +576,13 @@ const Applications = () => {
               </h2>
 
               <p className="text-sm sm:text-base md:text-lg text-slate-300 max-w-xl mx-auto mb-9 leading-relaxed">
-                Our engineers can recommend the right Geofoam grade and layout
-                for your specific site conditions.
+                Our team can help you explore the right EPS/GeoFoam grade and
+                layout for your specific project requirements.
               </p>
 
               <a
                 href="/calculator"
-                className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-400 hover:to-orange-500 text-white font-bold shadow-[0_10px_35px_rgba(249,115,22,0.3)] hover:shadow-[0_15px_45px_rgba(249,115,22,0.45)] hover:-translate-y-1 transition-all duration-300"
+                className="group inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-500 hover:to-green-600 text-white font-bold shadow-[0_10px_35px_rgba(16,185,129,0.25)] hover:shadow-[0_15px_45px_rgba(16,185,129,0.4)] hover:-translate-y-1 transition-all duration-300"
               >
                 Estimate Your Cost
                 <ArrowRight

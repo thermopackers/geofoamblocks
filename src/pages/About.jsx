@@ -39,7 +39,7 @@ const values = [
     icon: Leaf,
     title: 'Sustainability',
     description:
-      'Every Geofoam block we install replaces thousands of kilograms of sand, reducing quarrying, transport emissions, and site disruption.',
+      'Every EPS/Geofoam block we install replaces thousands of kilograms of sand, reducing quarrying, transport emissions, and site disruption.',
     number: '01',
   },
   {
@@ -53,7 +53,7 @@ const values = [
     icon: Award,
     title: 'Proven Quality',
     description:
-      'Our Geofoam meets IS and ASTM standards for density, compressive strength, and water absorption.',
+      'Our EPS/Geofoam meets IS and ASTM standards for density, compressive strength, and water absorption.',
     number: '03',
   },
   {
@@ -67,24 +67,24 @@ const values = [
 
 const timeline = [
   {
-    year: '2018',
+    year: '1999',
     title: 'Founded in Jalandhar',
     text: 'Started with a mission to solve settlement problems in Punjab’s soft-soil highway projects.',
   },
   {
-    year: '2020',
+    year: '2008',
     title: 'Expanded to Uttarakhand',
     text: 'Began serving hill-road and landslide-prone infrastructure with lightweight fill solutions.',
   },
   {
-    year: '2022',
+    year: '2020',
     title: '500th Project',
-    text: 'Crossed 500 completed Geofoam installations across North India.',
+    text: 'Crossed 500 completed EPS/Geofoam installations across North India.',
   },
   {
-    year: '2025',
+    year: '2024',
     title: 'Going National',
-    text: 'Now supplying and installing Geofoam across 6 states with 12,000+ tons of sand replaced.',
+    text: 'Now supplying and installing EPS/Geofoam across 6 states with 12,000+ tons of sand replaced.',
   },
 ];
 
@@ -128,7 +128,7 @@ const SectionHeading = ({ eyebrow, title, description }) => (
     transition={{ duration: 0.6 }}
     className="text-center max-w-2xl mx-auto mb-12"
   >
-    <div className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] uppercase text-geofoam-highlight">
+    <div className="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] uppercase text-emerald-600">
       <Sparkles size={14} />
       {eyebrow}
     </div>
@@ -153,7 +153,7 @@ const About = () => {
       <section className="relative min-h-[470px] md:min-h-[560px] flex items-center justify-center overflow-hidden bg-geofoam-dark">
         <img
           src={PROJECT_IMAGE}
-          alt="Geofoam project site"
+          alt="EPS/Geofoam project site"
           className="absolute inset-0 w-full h-full object-cover opacity-40"
           onError={(e) => {
             e.currentTarget.style.display = 'none';
@@ -171,8 +171,8 @@ const About = () => {
           }}
         />
 
-        <div className="absolute -top-20 -right-20 w-80 h-80 bg-geofoam-highlight/20 rounded-full blur-[100px]" />
-        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-orange-400/15 rounded-full blur-[100px]" />
+        <div className="absolute -top-20 -right-20 w-80 h-80 bg-green-400/20 rounded-full blur-[100px]" />
+        <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-lime-400/15 rounded-full blur-[100px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 35 }}
@@ -189,19 +189,19 @@ const About = () => {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 px-4 py-2 mb-7 text-xs font-bold tracking-[0.18em] uppercase bg-white/10 backdrop-blur-xl border border-white/20 rounded-full"
           >
-            <Sparkles size={14} className="text-geofoam-highlight" />
+            <Sparkles size={14} className="text-emerald-300" />
             Our Story & Our Purpose
           </motion.div>
 
           <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-7 leading-[1.08] tracking-tight">
             About
-            <span className="block mt-2 bg-gradient-to-r from-geofoam-highlight via-orange-300 to-yellow-200 bg-clip-text text-transparent">
-              GeoFoam Blocks
+            <span className="block mt-2 bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent">
+              EPS/GeoFoam Blocks
             </span>
           </h1>
 
           <p className="text-white/75 text-sm sm:text-base md:text-xl max-w-2xl mx-auto leading-relaxed">
-            We are a specialist Geofoam (EPS) supplier and installer committed
+            We are a specialist EPS/Geofoam (EPS) supplier and installer committed
             to replacing outdated sand fill with lightweight, sustainable
             engineering solutions.
           </p>
@@ -216,7 +216,7 @@ const About = () => {
                 key={item.text}
                 className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-xs sm:text-sm text-white/85 backdrop-blur-md"
               >
-                <item.icon size={15} className="text-geofoam-highlight" />
+                <item.icon size={15} className="text-emerald-300" />
                 {item.text}
               </div>
             ))}
@@ -238,17 +238,17 @@ const About = () => {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
                 whileHover={{ y: -6 }}
-                className="group bg-white rounded-2xl sm:rounded-3xl shadow-[0_15px_50px_rgba(15,23,42,0.08)] p-5 sm:p-7 text-center border border-gray-100 hover:border-orange-100 transition-all duration-300"
+                className="group bg-white rounded-2xl sm:rounded-3xl shadow-[0_15px_50px_rgba(15,23,42,0.08)] p-5 sm:p-7 text-center border border-gray-100 hover:border-emerald-100 transition-all duration-300"
               >
-                <div className="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-geofoam-highlight transition-colors duration-300">
+                <div className="w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500 transition-colors duration-300">
                   <Icon
                     size={21}
-                    className="text-geofoam-highlight group-hover:text-white transition-colors duration-300"
+                    className="text-emerald-600 group-hover:text-white transition-colors duration-300"
                   />
                 </div>
 
                 <p className="text-3xl sm:text-4xl font-extrabold text-geofoam-dark tracking-tight">
-                  <span className="text-geofoam-highlight">
+                  <span className="text-emerald-600">
                     <Counter value={s.value} suffix={s.suffix} />
                   </span>
                 </p>
@@ -278,17 +278,17 @@ const About = () => {
             transition={{ duration: 0.3 }}
             className="group bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl p-7 sm:p-10 relative overflow-hidden transition-shadow duration-300"
           >
-            <div className="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-orange-50 group-hover:bg-orange-100/70 transition-colors blur-2xl" />
+            <div className="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-emerald-50 group-hover:bg-emerald-100/70 transition-colors blur-2xl" />
 
             <div className="relative z-10">
-              <div className="w-14 h-14 rounded-2xl bg-orange-50 flex items-center justify-center mb-7 group-hover:bg-geofoam-highlight transition-colors duration-300">
+              <div className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mb-7 group-hover:bg-green-500 transition-colors duration-300">
                 <Target
-                  className="text-geofoam-highlight group-hover:text-white transition-colors"
+                  className="text-emerald-600 group-hover:text-white transition-colors"
                   size={26}
                 />
               </div>
 
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-geofoam-highlight mb-3">
+              <p className="text-xs font-bold tracking-[0.16em] uppercase text-emerald-600 mb-3">
                 What We Stand For
               </p>
 
@@ -298,7 +298,7 @@ const About = () => {
 
               <p className="text-gray-500 leading-relaxed text-sm sm:text-base">
                 To eliminate the weight, erosion, and termite problems of
-                traditional sand filling by making Geofoam the default choice
+                traditional sand filling by making EPS/Geofoam the default choice
                 for infrastructure and construction projects across India.
               </p>
             </div>
@@ -310,15 +310,15 @@ const About = () => {
             transition={{ duration: 0.3 }}
             className="group bg-gradient-to-br from-geofoam-primary to-geofoam-dark text-white rounded-3xl shadow-lg p-7 sm:p-10 relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-56 h-56 bg-geofoam-highlight/20 rounded-full blur-[75px] -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-400/10 rounded-full blur-[70px]" />
+            <div className="absolute top-0 right-0 w-56 h-56 bg-green-400/20 rounded-full blur-[75px] -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-lime-400/10 rounded-full blur-[70px]" />
 
             <div className="relative z-10">
               <div className="w-14 h-14 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center mb-7">
-                <Leaf className="text-geofoam-highlight" size={26} />
+                <Leaf className="text-emerald-300" size={26} />
               </div>
 
-              <p className="text-xs font-bold tracking-[0.16em] uppercase text-geofoam-highlight mb-3">
+              <p className="text-xs font-bold tracking-[0.16em] uppercase text-emerald-300 mb-3">
                 Where We're Heading
               </p>
 
@@ -356,16 +356,16 @@ const About = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
                 whileHover={{ y: -5 }}
-                className="group relative bg-white rounded-3xl border border-gray-100 hover:border-orange-100 shadow-sm hover:shadow-xl p-6 sm:p-8 flex gap-5 transition-all duration-300 overflow-hidden"
+                className="group relative bg-white rounded-3xl border border-gray-100 hover:border-emerald-100 shadow-sm hover:shadow-xl p-6 sm:p-8 flex gap-5 transition-all duration-300 overflow-hidden"
               >
-                <div className="absolute top-0 right-0 text-7xl font-black text-gray-50 group-hover:text-orange-50/80 transition-colors select-none">
+                <div className="absolute top-0 right-0 text-7xl font-black text-gray-50 group-hover:text-emerald-50/80 transition-colors select-none">
                   {v.number}
                 </div>
 
-                <div className="relative z-10 w-14 h-14 shrink-0 rounded-2xl bg-orange-50 flex items-center justify-center group-hover:bg-geofoam-highlight transition-all duration-300">
+                <div className="relative z-10 w-14 h-14 shrink-0 rounded-2xl bg-emerald-50 flex items-center justify-center group-hover:bg-green-500 transition-all duration-300">
                   <Icon
                     size={25}
-                    className="text-geofoam-highlight group-hover:text-white transition-colors duration-300"
+                    className="text-emerald-600 group-hover:text-white transition-colors duration-300"
                   />
                 </div>
 
@@ -387,7 +387,8 @@ const About = () => {
       {/* QUOTE */}
       <AnimatedSection className="max-w-6xl mx-auto px-4 sm:px-6 mt-24">
         <div className="relative bg-geofoam-dark text-white rounded-3xl p-8 sm:p-12 md:p-16 overflow-hidden text-center shadow-xl">
-          <div className="absolute inset-0 opacity-[0.06]"
+          <div
+            className="absolute inset-0 opacity-[0.06]"
             style={{
               backgroundImage:
                 'linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px)',
@@ -395,30 +396,30 @@ const About = () => {
             }}
           />
 
-          <div className="absolute top-0 right-0 w-72 h-72 bg-geofoam-highlight/20 rounded-full blur-[90px]" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-blue-400/10 rounded-full blur-[90px]" />
+          <div className="absolute top-0 right-0 w-72 h-72 bg-green-400/20 rounded-full blur-[90px]" />
+          <div className="absolute bottom-0 left-0 w-72 h-72 bg-lime-400/10 rounded-full blur-[90px]" />
 
           <Quote
-            className="absolute top-6 left-6 sm:top-10 sm:left-10 text-geofoam-highlight/20"
+            className="absolute top-6 left-6 sm:top-10 sm:left-10 text-emerald-300/20"
             size={75}
           />
 
           <div className="relative z-10 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-xs font-bold tracking-widest uppercase text-geofoam-highlight mb-7">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-xs font-bold tracking-widest uppercase text-emerald-300 mb-7">
               <Lightbulb size={14} />
               Our Philosophy
             </div>
 
             <p className="text-xl sm:text-2xl md:text-3xl font-semibold leading-relaxed">
-              “We don’t just sell Geofoam blocks. We help engineers eliminate
+              “We don’t just sell EPS/Geofoam blocks. We help engineers eliminate
               the single biggest cause of post-construction failure —
               unnecessary weight.”
             </p>
 
-            <div className="w-12 h-1 rounded-full bg-geofoam-highlight mx-auto mt-8 mb-5" />
+            <div className="w-12 h-1 rounded-full bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 mx-auto mt-8 mb-5" />
 
             <p className="text-sm text-white/50 font-medium">
-              — GeoFoam Blocks Engineering Team
+              — EPS/GeoFoam Blocks Engineering Team
             </p>
           </div>
         </div>
@@ -435,7 +436,7 @@ const About = () => {
         <div className="relative max-w-3xl mx-auto">
 
           {/* TIMELINE LINE */}
-          <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-geofoam-highlight via-geofoam-highlight/40 to-transparent md:-translate-x-1/2" />
+          <div className="absolute left-[15px] md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-emerald-400 via-green-400/40 to-transparent md:-translate-x-1/2" />
 
           <div className="space-y-8 md:space-y-10">
             {timeline.map((t, i) => (
@@ -452,7 +453,7 @@ const About = () => {
                 }`}
               >
                 {/* TIMELINE DOT */}
-                <div className="absolute left-[15px] md:left-1/2 top-7 w-3.5 h-3.5 rounded-full bg-geofoam-highlight ring-4 ring-orange-100 -translate-x-1/2 z-10" />
+                <div className="absolute left-[15px] md:left-1/2 top-7 w-3.5 h-3.5 rounded-full bg-green-500 ring-4 ring-emerald-100 -translate-x-1/2 z-10" />
 
                 {/* CARD */}
                 <div
@@ -466,17 +467,19 @@ const About = () => {
                     whileHover={{ y: -4 }}
                     className="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-shadow duration-300 p-6 border border-gray-100"
                   >
-                    <div className={`flex items-center gap-2 mb-3 ${
-                      i % 2 === 0 ? 'md:justify-end' : ''
-                    }`}>
-                      <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center">
+                    <div
+                      className={`flex items-center gap-2 mb-3 ${
+                        i % 2 === 0 ? 'md:justify-end' : ''
+                      }`}
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center">
                         <CalendarDays
                           size={16}
-                          className="text-geofoam-highlight"
+                          className="text-emerald-600"
                         />
                       </div>
 
-                      <span className="text-sm font-extrabold text-geofoam-highlight">
+                      <span className="text-sm font-extrabold text-emerald-600">
                         {t.year}
                       </span>
                     </div>
@@ -499,32 +502,32 @@ const About = () => {
       {/* CTA */}
       <AnimatedSection className="max-w-6xl mx-auto px-4 sm:px-6 mt-24">
         <div className="relative overflow-hidden bg-gradient-to-br from-geofoam-primary to-geofoam-dark text-white rounded-3xl p-9 sm:p-12 md:p-16 text-center shadow-xl">
-          <div className="absolute -top-24 -right-20 w-80 h-80 bg-geofoam-highlight/20 rounded-full blur-[100px]" />
-          <div className="absolute -bottom-24 -left-20 w-80 h-80 bg-blue-400/10 rounded-full blur-[100px]" />
+          <div className="absolute -top-24 -right-20 w-80 h-80 bg-green-400/20 rounded-full blur-[100px]" />
+          <div className="absolute -bottom-24 -left-20 w-80 h-80 bg-lime-400/10 rounded-full blur-[100px]" />
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-xs font-bold tracking-widest uppercase text-geofoam-highlight mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/10 text-xs font-bold tracking-widest uppercase text-emerald-300 mb-6">
               <Sparkles size={14} />
               Build Smarter With Us
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-5 leading-tight">
               Let's Build
-              <span className="block text-geofoam-highlight">
+              <span className="block bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent">
                 Lighter Together
               </span>
             </h2>
 
             <p className="text-white/65 text-sm sm:text-base mb-9 max-w-lg mx-auto leading-relaxed">
               Talk to our engineering team about your next project. We'll
-              help you choose the right Geofoam solution.
+              help you choose the right EPS/Geofoam solution.
             </p>
 
             <motion.a
               href="/contact"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
-              className="group inline-flex items-center justify-center gap-3 bg-geofoam-highlight text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/10 hover:brightness-110 transition-all duration-300"
+              className="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 text-geofoam-dark font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/10 hover:brightness-110 transition-all duration-300"
             >
               Contact Our Team
               <ArrowRight

@@ -28,7 +28,7 @@ const LOCATIONS = {
     description: 'Serving Punjab & North India',
     mapQuery: 'Jalandhar,Punjab,India',
     phone: '+91 9878165432',
-    email: 'jalandhar@geofoamblocks.com',
+    email: 'jalandhar@eps/geofoamblocks.com',
   },
   Uttarakhand: {
     label: 'Uttarakhand Office',
@@ -36,7 +36,7 @@ const LOCATIONS = {
     description: 'Serving hill roads & infrastructure projects',
     mapQuery: 'Dehradun,Uttarakhand,India',
     phone: '+91 9878165432',
-    email: 'uttarakhand@geofoamblocks.com',
+    email: 'uttarakhand@eps/geofoamblocks.com',
   },
 };
 
@@ -110,7 +110,7 @@ const Contact = () => {
   const activeLocation = LOCATIONS[form.location];
 
   const inputClass = (field) =>
-    `w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-geofoam-dark placeholder:text-gray-400 outline-none transition-all duration-300 focus:bg-white focus:ring-4 focus:ring-geofoam-highlight/10 focus:border-geofoam-highlight ${
+    `w-full bg-gray-50 border rounded-xl px-4 py-3.5 text-sm text-geofoam-dark placeholder:text-gray-400 outline-none transition-all duration-300 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 ${
       errors[field]
         ? 'border-red-400 bg-red-50/50'
         : 'border-gray-200 hover:border-gray-300'
@@ -132,7 +132,7 @@ const Contact = () => {
           />
         </div>
 
-        <div className="absolute inset-0 bg-gradient-to-br from-geofoam-dark/85 via-geofoam-primary/75 to-geofoam-accent/65" />
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-950/85 via-emerald-950/75 to-green-900/65" />
 
         <div
           className="absolute inset-0 opacity-[0.08] pointer-events-none"
@@ -143,8 +143,8 @@ const Contact = () => {
           }}
         />
 
-        <div className="absolute top-0 right-0 w-80 h-80 bg-geofoam-highlight/20 rounded-full blur-[100px]" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-orange-400/15 rounded-full blur-[100px]" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-400/20 rounded-full blur-[100px]" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-lime-400/15 rounded-full blur-[100px]" />
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -158,19 +158,19 @@ const Contact = () => {
             transition={{ delay: 0.2 }}
             className="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-bold tracking-[0.18em] uppercase bg-white/10 backdrop-blur-xl border border-white/20 rounded-full"
           >
-            <Sparkles size={14} className="text-geofoam-highlight" />
+            <Sparkles size={14} className="text-emerald-300" />
             Let's Build Something Better
           </motion.div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
             Get in
-            <span className="block mt-2 bg-gradient-to-r from-geofoam-highlight via-orange-300 to-yellow-200 bg-clip-text text-transparent">
+            <span className="block mt-2 bg-gradient-to-r from-emerald-300 via-green-400 to-lime-400 bg-clip-text text-transparent">
               Touch
             </span>
           </h1>
 
           <p className="text-white/75 max-w-xl mx-auto text-sm sm:text-base md:text-lg leading-relaxed">
-            Have a Geofoam project in mind? Connect with our experts in
+            Have a EPS/Geofoam project in mind? Connect with our experts in
             Jalandhar and Uttarakhand. Tell us what you need, and we'll
             help you find the right solution.
           </p>
@@ -185,7 +185,7 @@ const Contact = () => {
                 key={item.text}
                 className="flex items-center gap-2 px-3 py-2 rounded-full bg-white/10 border border-white/10 text-xs sm:text-sm text-white/85 backdrop-blur-md"
               >
-                <item.icon size={15} className="text-geofoam-highlight" />
+                <item.icon size={15} className="text-emerald-300" />
                 {item.text}
               </div>
             ))}
@@ -207,12 +207,12 @@ const Contact = () => {
 
             <div className="p-6 sm:p-8 border-b border-gray-100">
               <div className="flex items-center gap-3 mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center">
-                  <MessageSquare size={23} className="text-geofoam-highlight" />
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 flex items-center justify-center">
+                  <MessageSquare size={23} className="text-emerald-600" />
                 </div>
 
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-geofoam-highlight">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-600">
                     Contact Our Team
                   </p>
                   <h2 className="text-2xl font-extrabold text-geofoam-dark mt-1">
@@ -239,7 +239,7 @@ const Contact = () => {
                   htmlFor="contact-name"
                   className="block text-sm font-bold text-geofoam-dark mb-2"
                 >
-                  Full Name <span className="text-geofoam-highlight">*</span>
+                  Full Name <span className="text-emerald-600">*</span>
                 </label>
 
                 <input
@@ -268,7 +268,7 @@ const Contact = () => {
                     htmlFor="contact-email"
                     className="block text-sm font-bold text-geofoam-dark mb-2"
                   >
-                    Email Address <span className="text-geofoam-highlight">*</span>
+                    Email Address <span className="text-emerald-600">*</span>
                   </label>
 
                   <div className="relative">
@@ -302,7 +302,7 @@ const Contact = () => {
                     htmlFor="contact-phone"
                     className="block text-sm font-bold text-geofoam-dark mb-2"
                   >
-                    Phone Number <span className="text-geofoam-highlight">*</span>
+                    Phone Number <span className="text-emerald-600">*</span>
                   </label>
 
                   <div className="relative">
@@ -356,14 +356,14 @@ const Contact = () => {
                         whileTap={{ scale: 0.98 }}
                         className={`relative overflow-hidden text-left p-4 rounded-2xl border-2 transition-all duration-300 ${
                           active
-                            ? 'border-geofoam-highlight bg-orange-50/70 shadow-lg shadow-orange-100'
+                            ? 'border-emerald-500 bg-emerald-50/70 shadow-lg shadow-emerald-100'
                             : 'border-gray-100 bg-gray-50/70 hover:border-gray-300 hover:bg-white'
                         }`}
                       >
                         {active && (
                           <motion.div
                             layoutId="activeLocation"
-                            className="absolute inset-0 rounded-2xl border-2 border-geofoam-highlight pointer-events-none"
+                            className="absolute inset-0 rounded-2xl border-2 border-emerald-500 pointer-events-none"
                             transition={{
                               type: 'spring',
                               stiffness: 350,
@@ -376,7 +376,7 @@ const Contact = () => {
                           <div
                             className={`w-10 h-10 shrink-0 rounded-xl flex items-center justify-center ${
                               active
-                                ? 'bg-geofoam-highlight text-white'
+                                ? 'bg-emerald-600 text-white'
                                 : 'bg-white text-gray-400 border border-gray-100'
                             }`}
                           >
@@ -393,7 +393,7 @@ const Contact = () => {
                             <p
                               className={`text-[11px] mt-2 font-semibold ${
                                 active
-                                  ? 'text-geofoam-highlight'
+                                  ? 'text-emerald-600'
                                   : 'text-gray-400'
                               }`}
                             >
@@ -404,7 +404,7 @@ const Contact = () => {
                           {active && (
                             <CheckCircle
                               size={17}
-                              className="text-geofoam-highlight shrink-0"
+                              className="text-emerald-600 shrink-0"
                             />
                           )}
                         </div>
@@ -421,7 +421,7 @@ const Contact = () => {
                   className="block text-sm font-bold text-geofoam-dark mb-2"
                 >
                   Project Details / Message{' '}
-                  <span className="text-geofoam-highlight">*</span>
+                  <span className="text-emerald-600">*</span>
                 </label>
 
                 <textarea
@@ -448,7 +448,7 @@ const Contact = () => {
                 disabled={status === 'loading'}
                 whileHover={status !== 'loading' ? { scale: 1.015 } : {}}
                 whileTap={status !== 'loading' ? { scale: 0.98 } : {}}
-                className="group w-full min-h-[56px] rounded-xl bg-geofoam-highlight text-white font-bold flex items-center justify-center gap-3 shadow-lg shadow-geofoam-highlight/20 hover:shadow-xl hover:brightness-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
+                className="group w-full min-h-[56px] rounded-xl bg-gradient-to-r from-emerald-500 via-green-500 to-lime-500 text-white font-bold flex items-center justify-center gap-3 shadow-lg shadow-emerald-500/20 hover:shadow-xl hover:brightness-105 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed disabled:shadow-none"
               >
                 {status === 'loading' ? (
                   <>
@@ -534,10 +534,10 @@ const Contact = () => {
                 className="bg-geofoam-dark text-white rounded-3xl shadow-xl overflow-hidden"
               >
                 <div className="p-6 sm:p-7 relative overflow-hidden">
-                  <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-geofoam-highlight/15 blur-[65px]" />
+                  <div className="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-emerald-400/15 blur-[65px]" />
 
                   <div className="relative z-10">
-                    <div className="flex items-center gap-2 text-geofoam-highlight text-xs font-bold uppercase tracking-[0.16em] mb-4">
+                    <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold uppercase tracking-[0.16em] mb-4">
                       <MapPin size={15} />
                       Our Office
                     </div>
@@ -553,10 +553,10 @@ const Contact = () => {
                     <div className="space-y-4">
                       <a
                         href={`tel:${activeLocation.phone.replace(/\s/g, '')}`}
-                        className="group flex items-center gap-3 text-white/80 hover:text-geofoam-highlight transition-colors"
+                        className="group flex items-center gap-3 text-white/80 hover:text-emerald-300 transition-colors"
                       >
                         <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                          <Phone size={17} className="text-geofoam-highlight" />
+                          <Phone size={17} className="text-emerald-300" />
                         </div>
                         <div className="min-w-0">
                           <p className="text-[10px] uppercase tracking-wider text-white/40 font-bold">
@@ -570,10 +570,10 @@ const Contact = () => {
 
                       <a
                         href={`mailto:${activeLocation.email}`}
-                        className="group flex items-center gap-3 text-white/80 hover:text-geofoam-highlight transition-colors"
+                        className="group flex items-center gap-3 text-white/80 hover:text-emerald-300 transition-colors"
                       >
                         <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                          <Mail size={17} className="text-geofoam-highlight" />
+                          <Mail size={17} className="text-emerald-300" />
                         </div>
                         <div className="min-w-0">
                           <p className="text-[10px] uppercase tracking-wider text-white/40 font-bold">
@@ -587,7 +587,7 @@ const Contact = () => {
 
                       <div className="flex items-center gap-3 text-white/80">
                         <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
-                          <Clock size={17} className="text-geofoam-highlight" />
+                          <Clock size={17} className="text-emerald-300" />
                         </div>
                         <div>
                           <p className="text-[10px] uppercase tracking-wider text-white/40 font-bold">
@@ -630,10 +630,10 @@ const Contact = () => {
                   className="w-full text-left bg-white rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 p-5 border border-gray-100 group"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 shrink-0 rounded-xl bg-orange-50 flex items-center justify-center group-hover:bg-geofoam-highlight transition-colors duration-300">
+                    <div className="w-12 h-12 shrink-0 rounded-xl bg-emerald-50 flex items-center justify-center group-hover:bg-emerald-600 transition-colors duration-300">
                       <MapPin
                         size={21}
-                        className="text-geofoam-highlight group-hover:text-white transition-colors duration-300"
+                        className="text-emerald-600 group-hover:text-white transition-colors duration-300"
                       />
                     </div>
 
@@ -644,7 +644,7 @@ const Contact = () => {
                       <p className="text-xs text-gray-500 mt-1">
                         {loc.region}
                       </p>
-                      <p className="text-xs text-geofoam-highlight font-semibold mt-2">
+                      <p className="text-xs text-emerald-600 font-semibold mt-2">
                         Switch to this office →
                       </p>
                     </div>
@@ -653,12 +653,12 @@ const Contact = () => {
               ))}
 
             {/* RESPONSE PROMISE */}
-            <div className="relative overflow-hidden bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-100 rounded-2xl p-5">
-              <div className="absolute -right-8 -bottom-8 w-28 h-28 bg-geofoam-highlight/10 rounded-full blur-2xl" />
+            <div className="relative overflow-hidden bg-gradient-to-br from-emerald-50 to-lime-50 border border-emerald-100 rounded-2xl p-5">
+              <div className="absolute -right-8 -bottom-8 w-28 h-28 bg-emerald-400/10 rounded-full blur-2xl" />
 
               <div className="relative z-10 flex items-start gap-3">
                 <div className="w-10 h-10 shrink-0 rounded-xl bg-white flex items-center justify-center shadow-sm">
-                  <Clock size={19} className="text-geofoam-highlight" />
+                  <Clock size={19} className="text-emerald-600" />
                 </div>
 
                 <div>

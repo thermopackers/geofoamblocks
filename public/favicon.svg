@@ -1,12 +1,44 @@
+
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e94560"/>
-      <stop offset="100%" stop-color="#f97316"/>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#174D78"/>
+      <stop offset="100%" stop-color="#061C35"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75D52E"/>
+      <stop offset="100%" stop-color="#269B27"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle"
-        font-family="Inter, system-ui, sans-serif" font-weight="800"
-        font-size="34" fill="#ffffff">G</text>
+
+  <!-- White background -->
+  <rect width="64" height="64" rx="12" fill="#FFFFFF"/>
+
+  <!-- Building skyline -->
+  <path d="M29 27V10L37 5L45 10V30L40 35Z" fill="url(#navy)"/>
+  <path d="M20 29V17L28 12V34Z" fill="#174D78"/>
+  <path d="M44 19L51 23V38L44 34Z" fill="#0B3154"/>
+
+  <!-- Building windows -->
+  <g fill="#FFFFFF">
+    <path d="M35 11H38V15H35ZM35 19H38V23H35ZM35 27H38V31H35Z"/>
+    <path d="M24 20H26V24H24ZM24 27H26V31H24Z"/>
+    <path d="M46 25H49V28H46ZM46 31H49V34H46Z"/>
+  </g>
+
+  <!-- EPS foam blocks -->
+  <path d="M10 29L29 20L51 31L32 42Z"
+        fill="#FFFFFF" stroke="#AABAC8" stroke-width="1.2"/>
+  <path d="M10 29V43L32 56V42Z"
+        fill="#E8EDF1" stroke="#AABAC8" stroke-width="1.2"/>
+  <path d="M32 42V56L51 44V31Z"
+        fill="#C8D5DE" stroke="#AABAC8" stroke-width="1.2"/>
+
+  <!-- Green and navy brand swoosh -->
+  <path d="M9 25C2 35 7 48 21 52C30 55 42 52 53 43
+           C40 51 25 49 17 43C10 38 8 31 13 24Z"
+        fill="url(#green)"/>
+  <path d="M7 37C9 48 22 57 39 55C47 54 54 49 58 44
+           C47 52 31 53 19 47C13 44 9 40 7 37Z"
+        fill="url(#navy)"/>
 </svg>

@@ -82,10 +82,10 @@ const Footer = () => {
     <footer className="relative bg-geofoam-dark text-white/80 overflow-hidden">
 
       {/* TOP ACCENT */}
-      <div className="h-1 bg-gradient-to-r from-geofoam-highlight via-orange-400 to-yellow-300" />
+      <div className="h-1 bg-gradient-to-r from-[#0B3154] via-green-500 to-[#75D52E]" />
 
       {/* BACKGROUND DECORATION */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-geofoam-highlight/10 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-green-500/10 rounded-full blur-[110px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-geofoam-accent/15 rounded-full blur-[110px] pointer-events-none" />
 
       {/* CTA STRIP */}
@@ -97,28 +97,28 @@ const Footer = () => {
           transition={{ duration: 0.6 }}
           className="relative overflow-hidden bg-gradient-to-r from-geofoam-primary via-geofoam-primary to-geofoam-accent rounded-3xl p-7 sm:p-9 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-7 border border-white/10 shadow-xl"
         >
-          <div className="absolute -right-16 -top-24 w-72 h-72 bg-geofoam-highlight/20 rounded-full blur-[80px]" />
+          <div className="absolute -right-16 -top-24 w-72 h-72 bg-green-500/20 rounded-full blur-[80px]" />
 
           <div className="relative z-10 max-w-xl">
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-geofoam-highlight mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-green-400 mb-3">
               <Sparkles size={14} />
               Start Your Next Project
             </div>
 
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
               Ready to Replace
-              <span className="text-geofoam-highlight"> Sand Fill?</span>
+              <span className="text-green-400"> Sand Fill?</span>
             </h3>
 
             <p className="text-sm sm:text-base text-white/65 mt-3 leading-relaxed">
               Get an instant estimate for your project in under 30 seconds.
-              Discover a smarter way to build.
+              Discover a smarter way to build with EPS/GeoFoam Blocks.
             </p>
           </div>
 
           <Link
             to="/calculator"
-            className="relative z-10 group inline-flex items-center justify-center gap-3 bg-geofoam-highlight hover:bg-red-600 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-black/10 transition-all duration-300 hover:-translate-y-1 shrink-0 w-full md:w-auto"
+            className="relative z-10 group inline-flex items-center justify-center gap-3 bg-green-600 hover:bg-green-700 text-white font-bold px-7 py-4 rounded-xl shadow-lg shadow-green-500/20 transition-all duration-300 hover:-translate-y-1 shrink-0 w-full md:w-auto"
           >
             Calculate Project Cost
 
@@ -141,31 +141,38 @@ const Footer = () => {
               className="inline-flex items-center gap-3 mb-6 group"
             >
               <motion.div
-                whileHover={{ rotate: -5, scale: 1.06 }}
-                className="w-11 h-11 rounded-xl bg-gradient-to-br from-geofoam-highlight to-orange-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-orange-500/20"
+                whileHover={{ scale: 1.07 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-14 h-14 shrink-0"
               >
-                G
+                <img
+                  src="/favicon.svg"
+                  alt="EPS GeoFoam Blocks Logo"
+                  className="w-full h-full object-contain"
+                />
               </motion.div>
 
               <div>
                 <span className="text-2xl font-extrabold text-white tracking-tight font-display">
-                  GeoFoam
-                  <span className="text-geofoam-highlight"> Blocks</span>
+                  EPS/
+                  <span className="text-green-500">GeoFoam</span>
+                  <span className="ml-1">Blocks</span>
                 </span>
 
                 <p className="text-[9px] uppercase tracking-[0.22em] text-white/40 font-bold mt-1">
-                  Lightweight Engineering
+                  Lightweight. Stronger. Smarter.
                 </p>
               </div>
             </Link>
 
             <p className="text-sm leading-7 text-white/55 max-w-sm mb-7">
-              Lightweight Geofoam solutions for roads, bridges, and buildings
-              across North India. Replacing heavy sand fill with engineered EPS.
+              Advanced EPS/GeoFoam block solutions for infrastructure,
+              roads, bridges, foundations, landscaping, and modern
+              construction across North India.
             </p>
 
             <div className="flex items-center gap-3 mb-3">
-              <span className="w-8 h-px bg-geofoam-highlight" />
+              <span className="w-8 h-px bg-green-500" />
               <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-white/45">
                 Connect With Us
               </span>
@@ -179,7 +186,7 @@ const Footer = () => {
                   aria-label={social.label}
                   whileHover={{ y: -4, scale: 1.06 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-geofoam-highlight border border-white/10 hover:border-geofoam-highlight flex items-center justify-center text-white/65 hover:text-white transition-all duration-300"
+                  className="w-10 h-10 rounded-xl bg-white/5 hover:bg-green-600 border border-white/10 hover:border-green-500 flex items-center justify-center text-white/65 hover:text-white transition-all duration-300"
                 >
                   <svg
                     width="16"
@@ -206,9 +213,9 @@ const Footer = () => {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="group inline-flex items-center gap-2 text-sm text-white/55 hover:text-geofoam-highlight transition-colors duration-300"
+                    className="group inline-flex items-center gap-2 text-sm text-white/55 hover:text-green-400 transition-colors duration-300"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-white/25 group-hover:bg-geofoam-highlight group-hover:scale-125 transition-all" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/25 group-hover:bg-green-500 group-hover:scale-125 transition-all" />
 
                     {link.label}
 
@@ -242,10 +249,10 @@ const Footer = () => {
                 },
               ].map((office) => (
                 <div key={office.city} className="flex gap-3 group">
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-geofoam-highlight/15 group-hover:border-geofoam-highlight/30 transition-all">
+                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-green-500/15 group-hover:border-green-500/30 transition-all">
                     <MapPin
                       size={17}
-                      className="text-geofoam-highlight"
+                      className="text-green-400"
                     />
                   </div>
 
@@ -258,7 +265,7 @@ const Footer = () => {
                       {office.region}
                     </p>
 
-                    <span className="inline-flex mt-2 text-[9px] font-extrabold uppercase tracking-wider text-geofoam-highlight bg-geofoam-highlight/10 border border-geofoam-highlight/10 px-2.5 py-1 rounded-full">
+                    <span className="inline-flex mt-2 text-[9px] font-extrabold uppercase tracking-wider text-green-400 bg-green-500/10 border border-green-500/10 px-2.5 py-1 rounded-full">
                       {office.tag}
                     </span>
                   </div>
@@ -277,12 +284,12 @@ const Footer = () => {
               <li>
                 <a
                   href="mailto:info@geofoamblocks.com"
-                  className="group flex items-center gap-3 text-sm text-white/55 hover:text-geofoam-highlight transition-colors"
+                  className="group flex items-center gap-3 text-sm text-white/55 hover:text-green-400 transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-geofoam-highlight/15 transition-all">
+                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-green-500/15 transition-all">
                     <Mail
                       size={16}
-                      className="text-geofoam-highlight"
+                      className="text-green-400"
                     />
                   </div>
 
@@ -295,12 +302,12 @@ const Footer = () => {
               <li>
                 <a
                   href="tel:+919878165432"
-                  className="group flex items-center gap-3 text-sm text-white/55 hover:text-geofoam-highlight transition-colors"
+                  className="group flex items-center gap-3 text-sm text-white/55 hover:text-green-400 transition-colors"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-geofoam-highlight/15 transition-all">
+                  <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 group-hover:bg-green-500/15 transition-all">
                     <Phone
                       size={16}
-                      className="text-geofoam-highlight"
+                      className="text-green-400"
                     />
                   </div>
 
@@ -310,14 +317,12 @@ const Footer = () => {
 
               <li className="flex items-center gap-3 text-sm text-white/50">
                 <div className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0">
-                  <Clock size={16} className="text-geofoam-highlight" />
+                  <Clock size={16} className="text-green-400" />
                 </div>
 
                 <span>Mon–Sat, 9 AM – 6 PM IST</span>
               </li>
             </ul>
-
-           
           </div>
         </div>
       </div>
@@ -326,13 +331,13 @@ const Footer = () => {
       <div className="relative border-t border-white/10 bg-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/40 text-center md:text-left">
-            © {new Date().getFullYear()} GeoFoam Blocks. All rights reserved.
+            © {new Date().getFullYear()} EPS/GeoFoam Blocks. All rights reserved.
           </p>
 
           <div className="flex items-center gap-5 text-xs text-white/40">
             <a
               href="#"
-              className="hover:text-geofoam-highlight transition-colors"
+              className="hover:text-green-400 transition-colors"
             >
               Privacy Policy
             </a>
@@ -341,7 +346,7 @@ const Footer = () => {
 
             <a
               href="#"
-              className="hover:text-geofoam-highlight transition-colors"
+              className="hover:text-green-400 transition-colors"
             >
               Terms of Service
             </a>
