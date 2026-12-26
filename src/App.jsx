@@ -10,6 +10,8 @@ import About from './pages/About';
 import Calculator from './pages/Calculator';
 import WhatsAppButton from './components/WhatsAppButton';
 import AdminNewsletter from './pages/AdminNewsletter';
+import ApplicationDetail from './pages/ApplicationDetail';
+import InstallationProcess from './pages/InstallationProcess';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -40,6 +42,8 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/calculator" element={<Calculator />} />
           <Route path="/admin/newsletter" element={<AdminNewsletter />} />
+          <Route path="/applications/:slug" element={<ApplicationDetail />} />
+          <Route path="/installation-process" element={<InstallationProcess />} />
         </Routes>
       </AnimatePresence>
       <Footer />

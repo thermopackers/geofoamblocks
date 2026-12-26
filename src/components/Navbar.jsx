@@ -1,4 +1,3 @@
-
 import { Link, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -86,35 +85,17 @@ const Navbar = () => {
             }`}
           >
             {/* BRAND */}
-            <Link
-              to="/"
-              className="group flex items-center gap-2 sm:gap-3 shrink-0"
-              aria-label="EPS GeoFoam Blocks Home"
+            <motion.div
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center justify-center h-14 sm:h-16 shrink-0"
             >
-              <motion.div
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-10 h-10 sm:w-12 sm:h-12 shrink-0"
-              >
-                <img
-                  src="/favicon.svg"
-                  alt="EPS GeoFoam Blocks Logo"
-                  className="w-full h-full object-contain"
-                />
-              </motion.div>
-
-              <div className="flex flex-col leading-none">
-                <span className="text-[13px] sm:text-lg md:text-xl font-extrabold text-geofoam-dark tracking-tight font-display whitespace-nowrap">
-                  EPS/
-                  <span className="text-green-600">GeoFoam</span>
-                  <span className="ml-1">Blocks</span>
-                </span>
-
-                <span className="text-[7px] sm:text-[9px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-gray-400 mt-1.5 whitespace-nowrap">
-                  Lightweight. Stronger. Smarter.
-                </span>
-              </div>
-            </Link>
+              <img
+                src="/assets/newlogo.png"
+                alt="EPS GeoFoam Blocks Logo"
+                className="h-full w-auto object-contain drop-shadow-sm"
+              />
+            </motion.div>
 
             {/* DESKTOP NAVIGATION */}
             <div className="hidden lg:flex items-center gap-1">
@@ -220,24 +201,15 @@ const Navbar = () => {
                   className="flex items-center gap-3"
                   onClick={() => setOpen(false)}
                 >
-                  <div className="w-11 h-11 shrink-0">
+                  <div className="h-14 w-auto shrink-0 flex items-center">
                     <img
-                      src="/favicon.svg"
+                      src="/assets/newlogo.png"
                       alt="EPS GeoFoam Blocks Logo"
-                      className="w-full h-full object-contain"
+                      className="h-full w-auto object-contain"
                     />
                   </div>
 
-                  <div>
-                    <p className="text-lg font-extrabold text-geofoam-dark leading-none">
-                      EPS/
-                      <span className="text-green-600">GeoFoam</span>
-                    </p>
-
-                    <p className="text-[9px] text-gray-400 font-bold tracking-[0.18em] uppercase mt-1.5">
-                      Blocks
-                    </p>
-                  </div>
+             
                 </Link>
 
                 <button

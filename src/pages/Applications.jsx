@@ -1,5 +1,5 @@
-
 import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import AnimatedSection from '../components/AnimatedSection';
 import {
@@ -20,6 +20,7 @@ import {
 
 const applications = [
   {
+    slug: 'road-embankments',
     icon: Road,
     category: 'Infrastructure',
     title: 'Road Embankments',
@@ -31,6 +32,7 @@ const applications = [
     stats: 'Up to 95% lighter than soil',
   },
   {
+    slug: 'bridge-approaches',
     icon: Building2,
     category: 'Infrastructure',
     title: 'Bridge Approaches',
@@ -42,6 +44,7 @@ const applications = [
     stats: 'Reduces post-construction settlement',
   },
   {
+    slug: 'retaining-walls-slopes',
     icon: Mountain,
     category: 'Infrastructure',
     title: 'Retaining Walls & Slopes',
@@ -53,6 +56,7 @@ const applications = [
     stats: 'Lowers lateral pressure by 60%+',
   },
   {
+    slug: 'landscaping-terraces',
     icon: Trees,
     category: 'Buildings',
     title: 'Landscaping & Terraces',
@@ -64,6 +68,7 @@ const applications = [
     stats: 'Perfect for rooftop gardens',
   },
   {
+    slug: 'floor-foundation-fill',
     icon: Layers,
     category: 'Buildings',
     title: 'Floor & Foundation Fill',
@@ -75,6 +80,7 @@ const applications = [
     stats: 'Lightweight alternative to heavy fill',
   },
   {
+    slug: 'sunken-area-filling',
     icon: Layers,
     category: 'Buildings',
     title: 'Sunken Area Filling',
@@ -86,6 +92,7 @@ const applications = [
     stats: 'Lightweight alternative to traditional filling',
   },
   {
+    slug: 'airport-runways',
     icon: Plane,
     category: 'Special',
     title: 'Airport Runways',
@@ -193,6 +200,9 @@ const SectionHeading = ({
 
 const ApplicationCard = ({ app, index }) => {
   const Icon = app.icon;
+  const navigate = useNavigate();
+
+  const openDetail = () => navigate(`/applications/${app.slug}`);
 
   return (
     <motion.article
@@ -200,7 +210,16 @@ const ApplicationCard = ({ app, index }) => {
       variants={fadeUp}
       whileHover={{ y: -9 }}
       transition={{ type: 'spring', stiffness: 250, damping: 22 }}
-      className="group relative bg-white rounded-[1.8rem] overflow-hidden border border-slate-200/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] hover:shadow-[0_25px_60px_rgba(15,23,42,0.12)] hover:border-emerald-200 transition-all duration-500 flex flex-col"
+      onClick={openDetail}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDetail();
+        }
+      }}
+      className="group relative bg-white rounded-[1.8rem] overflow-hidden border border-slate-200/80 shadow-[0_10px_35px_rgba(15,23,42,0.05)] hover:shadow-[0_25px_60px_rgba(15,23,42,0.12)] hover:border-emerald-200 transition-all duration-500 flex flex-col cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-emerald-500/20"
     >
       {/* IMAGE */}
       <div className="relative h-56 sm:h-60 overflow-hidden bg-gradient-to-br from-[#153b61] to-[#071426]">
@@ -287,6 +306,7 @@ const ApplicationCard = ({ app, index }) => {
 const Applications = () => {
   const [activeCategory, setActiveCategory] = useState('All');
   const shouldReduceMotion = useReducedMotion();
+  const navigate = useNavigate();
 
   const filtered = useMemo(
     () =>
@@ -482,6 +502,20 @@ const Applications = () => {
           </AnimatePresence>
         </div>
       </section>
+
+      {/* Link to installation process */}
+<section className="py-16 px-4 sm:px-6 bg-white">
+  <div className="max-w-5xl mx-auto text-center">
+   <button
+  type="button"
+  onClick={() => navigate('/installation-process')}
+  className="group inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-emerald-600 to-green-700 hover:from-emerald-500 hover:to-green-600 text-white font-bold shadow-lg shadow-emerald-600/20 hover:-translate-y-1 transition-all duration-300"
+>
+  View Full Installation Process
+  <ArrowRight size={19} className="group-hover:translate-x-1 transition-transform" />
+</button>
+  </div>
+</section>
 
       {/* ======================================
           WHY GEOFOAM WORKS

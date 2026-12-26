@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -35,22 +34,42 @@ const fadeUp = {
 const Calculator = () => {
   const [area, setArea] = useState('');
   const [areaUnit, setAreaUnit] = useState('sqft');
+  const [areaMode, setAreaMode] = useState('total'); // 'total' | 'lb'
+  const [length, setLength] = useState('');
+  const [breadth, setBreadth] = useState('');
   const [height, setHeight] = useState('');
   const [heightUnit, setHeightUnit] = useState('in');
   const [application, setApplication] = useState('foot');
   const [result, setResult] = useState(null);
 
   const getVolume = () => {
-    const areaNum = parseFloat(area);
     const heightNum = parseFloat(height);
 
-    if (
-      !Number.isFinite(areaNum) ||
-      !Number.isFinite(heightNum) ||
-      areaNum <= 0 ||
-      heightNum <= 0
-    ) {
+    if (!Number.isFinite(heightNum) || heightNum <= 0) {
       return null;
+    }
+
+    let areaNum;
+
+    if (areaMode === 'lb') {
+      const lengthNum = parseFloat(length);
+      const breadthNum = parseFloat(breadth);
+
+      if (
+        !Number.isFinite(lengthNum) ||
+        !Number.isFinite(breadthNum) ||
+        lengthNum <= 0 ||
+        breadthNum <= 0
+      ) {
+        return null;
+      }
+
+      areaNum = lengthNum * breadthNum;
+    } else {
+      areaNum = parseFloat(area);
+      if (!Number.isFinite(areaNum) || areaNum <= 0) {
+        return null;
+      }
     }
 
     const areaM2 =
@@ -142,6 +161,9 @@ const Calculator = () => {
 
   const reset = () => {
     setArea('');
+    setLength('');
+    setBreadth('');
+    setAreaMode('total');
     setHeight('');
     setAreaUnit('sqft');
     setHeightUnit('in');
@@ -276,7 +298,7 @@ const Calculator = () => {
 
                   <div>
                     <label htmlFor="project-area" className="block font-bold text-geofoam-dark">
-                      Enter Your Area
+                      Enter Total Area
                     </label>
                     <p className="text-xs text-gray-400">
                       Total surface area of your project
@@ -284,28 +306,94 @@ const Calculator = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-2">
-                  <input
-                    id="project-area"
-                    type="number"
-                    min="0"
-                    step="any"
-                    value={area}
-                    onChange={(e) => setArea(e.target.value)}
-                    placeholder="e.g. 500"
-                    className={inputClass}
-                  />
-
-                  <select
-                    aria-label="Area unit"
-                    value={areaUnit}
-                    onChange={(e) => setAreaUnit(e.target.value)}
-                    className={selectClass}
+                {/* AREA MODE TOGGLE */}
+                <div className="inline-flex p-1 rounded-xl bg-gray-100 mb-3 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={() => setAreaMode('total')}
+                    className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 ${
+                      areaMode === 'total'
+                        ? 'bg-white text-emerald-600 shadow-sm'
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
                   >
-                    <option value="sqft">Sq Ft</option>
-                    <option value="sqm">Sq M</option>
-                  </select>
+                    Total Area
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAreaMode('lb')}
+                    className={`flex-1 sm:flex-none px-4 py-2 rounded-lg text-xs font-bold transition-all duration-300 ${
+                      areaMode === 'lb'
+                        ? 'bg-white text-emerald-600 shadow-sm'
+                        : 'text-gray-500 hover:text-gray-700'
+                    }`}
+                  >
+                    Length × Breadth
+                  </button>
                 </div>
+
+                {areaMode === 'total' ? (
+                  <div className="flex gap-2">
+                    <input
+                      id="project-area"
+                      type="number"
+                      min="0"
+                      step="any"
+                      value={area}
+                      onChange={(e) => setArea(e.target.value)}
+                      placeholder="e.g. 500"
+                      className={inputClass}
+                    />
+
+                    <select
+                      aria-label="Area unit"
+                      value={areaUnit}
+                      onChange={(e) => setAreaUnit(e.target.value)}
+                      className={selectClass}
+                    >
+                      <option value="sqft">Sq Ft</option>
+                      <option value="sqm">Sq M</option>
+                    </select>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="flex gap-2">
+                      <input
+                        id="project-length"
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={length}
+                        onChange={(e) => setLength(e.target.value)}
+                        placeholder="Length e.g. 20"
+                        className={inputClass}
+                      />
+
+                      <input
+                        id="project-breadth"
+                        type="number"
+                        min="0"
+                        step="any"
+                        value={breadth}
+                        onChange={(e) => setBreadth(e.target.value)}
+                        placeholder="Breadth e.g. 25"
+                        className={inputClass}
+                      />
+                    </div>
+
+                    <div className="flex gap-2">
+                      <select
+                        aria-label="Length and breadth unit"
+                        value={areaUnit}
+                        onChange={(e) => setAreaUnit(e.target.value)}
+                        className={`${selectClass} flex-1`}
+                      >
+                        <option value="sqft">Feet (ft)</option>
+                        <option value="sqm">Metres (m)</option>
+                      </select>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* HEIGHT */}
@@ -523,7 +611,7 @@ const Calculator = () => {
                   <ArrowRight size={17} />
                 </motion.button>
 
-                {(area || height || result) && (
+                {(area || length || breadth || height || result) && (
                   <motion.button
                     type="button"
                     initial={{ opacity: 0, scale: 0.8 }}
@@ -538,7 +626,7 @@ const Calculator = () => {
                 )}
               </div>
 
-              {!liveVolume && (area || height) && (
+              {!liveVolume && (area || length || breadth || height) && (
                 <p className="text-xs text-gray-400 flex items-center gap-2">
                   <Info size={14} />
                   Enter positive area and height values to calculate your estimate.

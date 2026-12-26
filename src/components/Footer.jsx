@@ -140,29 +140,18 @@ const Footer = () => {
               to="/"
               className="inline-flex items-center gap-3 mb-6 group"
             >
-              <motion.div
-                whileHover={{ scale: 1.07 }}
-                whileTap={{ scale: 0.95 }}
-                className="w-14 h-14 shrink-0"
-              >
-                <img
-                  src="/favicon.svg"
-                  alt="EPS GeoFoam Blocks Logo"
-                  className="w-full h-full object-contain"
-                />
-              </motion.div>
-
-              <div>
-                <span className="text-2xl font-extrabold text-white tracking-tight font-display">
-                  EPS/
-                  <span className="text-green-500">GeoFoam</span>
-                  <span className="ml-1">Blocks</span>
-                </span>
-
-                <p className="text-[9px] uppercase tracking-[0.22em] text-white/40 font-bold mt-1">
-                  Lightweight. Stronger. Smarter.
-                </p>
-              </div>
+             <motion.div
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.96 }}
+  className="w-24 h-24 shrink-0 flex items-center justify-center"
+>
+  <img
+    src="/assets/newlogo.png"
+    alt="EPS GeoFoam Blocks Logo"
+    className="w-full h-full rounded object-contain drop-shadow-sm"
+  />
+</motion.div>
+             
             </Link>
 
             <p className="text-sm leading-7 text-white/55 max-w-sm mb-7">
@@ -354,7 +343,7 @@ const Footer = () => {
 
           <div className="flex items-center gap-2 text-[10px] text-white/30 font-medium">
             <Building2 size={13} />
-            Lightweight Engineering Solutions
+            Engineering Lightweight Construction
           </div>
         </div>
       </div>
